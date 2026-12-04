@@ -1,0 +1,2590 @@
+{
+  "DevFaults": {
+    "file": "dev_calibration.json",
+    "path": [
+      "calibration_faults"
+    ],
+    "fmt": "d",
+    "op": "length_minus_one"
+  },
+  "HeldFaults": {
+    "file": "dev_calibration.json",
+    "path": [
+      "held_out_faults_excluded"
+    ],
+    "fmt": "d",
+    "op": "length"
+  },
+  "ProbeCount": {
+    "file": "dev_calibration.json",
+    "path": [
+      "probes"
+    ],
+    "fmt": "d",
+    "op": "length"
+  },
+  "SwIdleInfo": {
+    "file": "dev_calibration.json",
+    "path": [
+      "switch_cost_ms",
+      0,
+      1
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SwIdleUpl": {
+    "file": "dev_calibration.json",
+    "path": [
+      "switch_cost_ms",
+      0,
+      2
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SwUnkIdle": {
+    "file": "dev_calibration.json",
+    "path": [
+      "switch_cost_ms",
+      3,
+      0
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SwUnkInfo": {
+    "file": "dev_calibration.json",
+    "path": [
+      "switch_cost_ms",
+      3,
+      1
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SwUnkUpl": {
+    "file": "dev_calibration.json",
+    "path": [
+      "switch_cost_ms",
+      3,
+      2
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "MeanNomProbeMs": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "mean_nominal_probe_cost_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "NomReentryRatio": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "recovery_cost_sensitivity",
+      1,
+      "reentry_to_cbar_ratio"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "NomCooldownRatio": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "recovery_cost_sensitivity",
+      1,
+      "cooldown_to_cbar_ratio"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "TestFaults": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "representative_faults"
+    ],
+    "fmt": "d",
+    "op": "length"
+  },
+  "TestReps": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "repeats"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "ProxyN": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "summary",
+      "CL-TAV-UR",
+      "n_episodes"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "ProxyScale": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "time_scale"
+    ],
+    "fmt": "g",
+    "op": "identity"
+  },
+  "TrackOneCap": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "track1_full_denominator_audit",
+      "step_cap"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "ProxyFixedMs": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "summary",
+      "B-FIXED-EARLY",
+      "mean_wall_clock_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "ProxyFixedMed": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "summary",
+      "B-FIXED-EARLY",
+      "median_wall_clock_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "ProxyFixedRec": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "summary",
+      "B-FIXED-EARLY",
+      "mean_recovers"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "ProxyFixedPkts": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "summary",
+      "B-FIXED-EARLY",
+      "mean_wire_packets"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "ProxyFixedIso": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "track1_full_denominator_audit",
+      "proxy_loopback",
+      "B-FIXED-EARLY",
+      "isolated_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "ProxyRigMs": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "summary",
+      "B-RIG",
+      "mean_wall_clock_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "ProxyRigMed": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "summary",
+      "B-RIG",
+      "median_wall_clock_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "ProxyRigRec": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "summary",
+      "B-RIG",
+      "mean_recovers"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "ProxyRigPkts": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "summary",
+      "B-RIG",
+      "mean_wire_packets"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "ProxyRigIso": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "track1_full_denominator_audit",
+      "proxy_loopback",
+      "B-RIG",
+      "isolated_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "ProxyRigCiLo": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "track1_full_denominator_audit",
+      "proxy_loopback",
+      "B-RIG",
+      "fault_cluster_ci95_ms",
+      0
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "ProxyRigCiHi": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "track1_full_denominator_audit",
+      "proxy_loopback",
+      "B-RIG",
+      "fault_cluster_ci95_ms",
+      1
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "ProxyUrMs": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "summary",
+      "CL-TAV-UR",
+      "mean_wall_clock_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "ProxyUrMed": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "summary",
+      "CL-TAV-UR",
+      "median_wall_clock_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "ProxyUrRec": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "summary",
+      "CL-TAV-UR",
+      "mean_recovers"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "ProxyUrPkts": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "summary",
+      "CL-TAV-UR",
+      "mean_wire_packets"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "ProxyUrIso": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "track1_full_denominator_audit",
+      "proxy_loopback",
+      "CL-TAV-UR",
+      "isolated_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "ProxyUrCiLo": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "track1_full_denominator_audit",
+      "proxy_loopback",
+      "CL-TAV-UR",
+      "fault_cluster_ci95_ms",
+      0
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "ProxyUrCiHi": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "track1_full_denominator_audit",
+      "proxy_loopback",
+      "CL-TAV-UR",
+      "fault_cluster_ci95_ms",
+      1
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "ProxyWins": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "track1_full_denominator_audit",
+      "proxy_loopback",
+      "ur_faster_than_rig_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "ProxyRet": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "summary",
+      "CL-TAV-UR",
+      "retention_rate"
+    ],
+    "fmt": ".0f",
+    "op": "percent"
+  },
+  "ProxyGain": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "gain_vs_rig_pct"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "ProxyFixedGain": {
+    "file": "track1_wallclock_results.json",
+    "path": [
+      "gain_vs_fixed_pct"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "KernelFaults": {
+    "file": "track1_netem_crosscheck.json",
+    "path": [
+      "representative_faults"
+    ],
+    "fmt": "d",
+    "op": "length"
+  },
+  "KernelReps": {
+    "file": "track1_netem_crosscheck.json",
+    "path": [
+      "repeats"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "KernelN": {
+    "file": "track1_netem_crosscheck.json",
+    "path": [
+      "summary",
+      "CL-TAV-UR",
+      "n_episodes"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "KernelRelease": {
+    "file": "track1_netem_crosscheck.json",
+    "path": [
+      "kernel_release"
+    ],
+    "fmt": "s",
+    "op": "identity"
+  },
+  "NetemFixedMs": {
+    "file": "track1_netem_crosscheck.json",
+    "path": [
+      "summary",
+      "B-FIXED-EARLY",
+      "mean_wall_clock_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "NetemFixedMed": {
+    "file": "track1_netem_crosscheck.json",
+    "path": [
+      "summary",
+      "B-FIXED-EARLY",
+      "median_wall_clock_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "NetemFixedRec": {
+    "file": "track1_netem_crosscheck.json",
+    "path": [
+      "summary",
+      "B-FIXED-EARLY",
+      "mean_recovers"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "NetemRigMs": {
+    "file": "track1_netem_crosscheck.json",
+    "path": [
+      "summary",
+      "B-RIG",
+      "mean_wall_clock_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "NetemRigMed": {
+    "file": "track1_netem_crosscheck.json",
+    "path": [
+      "summary",
+      "B-RIG",
+      "median_wall_clock_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "NetemRigRec": {
+    "file": "track1_netem_crosscheck.json",
+    "path": [
+      "summary",
+      "B-RIG",
+      "mean_recovers"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "NetemUrMs": {
+    "file": "track1_netem_crosscheck.json",
+    "path": [
+      "summary",
+      "CL-TAV-UR",
+      "mean_wall_clock_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "NetemUrMed": {
+    "file": "track1_netem_crosscheck.json",
+    "path": [
+      "summary",
+      "CL-TAV-UR",
+      "median_wall_clock_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "NetemUrRec": {
+    "file": "track1_netem_crosscheck.json",
+    "path": [
+      "summary",
+      "CL-TAV-UR",
+      "mean_recovers"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "NetemWins": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "track1_full_denominator_audit",
+      "kernel_netem",
+      "ur_faster_than_rig_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "KernelGain": {
+    "file": "track1_netem_crosscheck.json",
+    "path": [
+      "gain_vs_rig_pct"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "DevLowInc": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "dev_u_stratification_audit",
+      "profile_empirical_tight_inc",
+      "P_DEV_LOW",
+      "tight_probe_inc_mean"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "DevMidInc": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "dev_u_stratification_audit",
+      "profile_empirical_tight_inc",
+      "P_DEV_MID",
+      "tight_probe_inc_mean"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "HeldJitInc": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "dev_u_stratification_audit",
+      "profile_empirical_tight_inc",
+      "P_HELD_JITTER",
+      "tight_probe_inc_mean"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "PooledDevInc": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "dev_u_stratification_audit",
+      "pooled_dev_calibration_tight_inc_mean"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "VirtualReps": {
+    "file": "track2_heldout_results.json",
+    "path": [
+      "episodes_per_fault_per_profile"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "ProfileCount": {
+    "file": "track2_heldout_results.json",
+    "path": [
+      "held_out_profiles"
+    ],
+    "fmt": "d",
+    "op": "length"
+  },
+  "PooledN": {
+    "file": "track2_heldout_results.json",
+    "path": [
+      "pooled_held_out",
+      "summary",
+      "B-RIG",
+      "n_episodes"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "TrackTwoCap": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "episode_step_cap"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "MeanGain": {
+    "file": "track2_heldout_results.json",
+    "path": [
+      "pooled_held_out",
+      "cltav_ur_gain_pct",
+      "B-RIG"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "GreedyGain": {
+    "file": "track2_heldout_results.json",
+    "path": [
+      "pooled_held_out",
+      "cltav_ur_gain_pct",
+      "CL-TAV-UR-IG"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "TailGain": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "cltav_ur_tail_gains_pct",
+      "B-RIG",
+      "cvar95_pct"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "GreedyTailGain": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "cltav_ur_tail_gains_pct",
+      "CL-TAV-UR-IG",
+      "cvar95_pct"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "MeanFixed": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-FIXED-EARLY",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "CiLoFixed": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-FIXED-EARLY",
+      "fault_cluster_ci95_ms",
+      0
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "CiHiFixed": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-FIXED-EARLY",
+      "fault_cluster_ci95_ms",
+      1
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "TailFixed": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-FIXED-EARLY",
+      "cvar95_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "IsoFixed": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-FIXED-EARLY",
+      "isolated_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "WrongFixed": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-FIXED-EARLY",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "MeanRand": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-RANDOM",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "CiLoRand": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-RANDOM",
+      "fault_cluster_ci95_ms",
+      0
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "CiHiRand": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-RANDOM",
+      "fault_cluster_ci95_ms",
+      1
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "TailRand": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-RANDOM",
+      "cvar95_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "IsoRand": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-RANDOM",
+      "isolated_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "WrongRand": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-RANDOM",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "MeanIg": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-IG",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "CiLoIg": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-IG",
+      "fault_cluster_ci95_ms",
+      0
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "CiHiIg": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-IG",
+      "fault_cluster_ci95_ms",
+      1
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "TailIg": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-IG",
+      "cvar95_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "IsoIg": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-IG",
+      "isolated_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "WrongIg": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-IG",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "MeanRig": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-RIG",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "CiLoRig": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-RIG",
+      "fault_cluster_ci95_ms",
+      0
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "CiHiRig": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-RIG",
+      "fault_cluster_ci95_ms",
+      1
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "TailRig": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-RIG",
+      "cvar95_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "IsoRig": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-RIG",
+      "isolated_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "WrongRig": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "B-RIG",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "MeanMinimax": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-MINIMAX",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "CiLoMinimax": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-MINIMAX",
+      "fault_cluster_ci95_ms",
+      0
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "CiHiMinimax": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-MINIMAX",
+      "fault_cluster_ci95_ms",
+      1
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "TailMinimax": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-MINIMAX",
+      "cvar95_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "IsoMinimax": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-MINIMAX",
+      "isolated_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "WrongMinimax": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-MINIMAX",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "MeanGreedy": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR-IG",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "CiLoGreedy": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR-IG",
+      "fault_cluster_ci95_ms",
+      0
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "CiHiGreedy": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR-IG",
+      "fault_cluster_ci95_ms",
+      1
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "TailGreedy": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR-IG",
+      "cvar95_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "IsoGreedy": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR-IG",
+      "isolated_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "WrongGreedy": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR-IG",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "MeanUr": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "CiLoUr": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR",
+      "fault_cluster_ci95_ms",
+      0
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "CiHiUr": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR",
+      "fault_cluster_ci95_ms",
+      1
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "TailUr": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR",
+      "cvar95_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "IsoUr": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR",
+      "isolated_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "WrongUr": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "MeanSwitch": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR-SWITCH",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "CiLoSwitch": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR-SWITCH",
+      "fault_cluster_ci95_ms",
+      0
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "CiHiSwitch": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR-SWITCH",
+      "fault_cluster_ci95_ms",
+      1
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "TailSwitch": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR-SWITCH",
+      "cvar95_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "IsoSwitch": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR-SWITCH",
+      "isolated_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "WrongSwitch": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "pooled_held_out",
+      "CL-TAV-UR-SWITCH",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "WrongJitUr": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "per_profile",
+      "P_HELD_JITTER",
+      "CL-TAV-UR",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "WrongBurstUr": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "per_profile",
+      "P_HELD_BURST",
+      "CL-TAV-UR",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "WrongHeavyUr": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "per_profile",
+      "P_HELD_HEAVY",
+      "CL-TAV-UR",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "BurstMeanUr": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "per_profile",
+      "P_HELD_BURST",
+      "CL-TAV-UR",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "BurstMeanGreedy": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "per_profile",
+      "P_HELD_BURST",
+      "CL-TAV-UR-IG",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "JitMeanUr": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "per_profile",
+      "P_HELD_JITTER",
+      "CL-TAV-UR",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "JitMeanGreedy": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "per_profile",
+      "P_HELD_JITTER",
+      "CL-TAV-UR-IG",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SaveRigMean": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "paired_fault_cluster_inference",
+      "B-RIG",
+      "mean_saving_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SaveRigLo": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "paired_fault_cluster_inference",
+      "B-RIG",
+      "cluster_ci95_saving_ms",
+      0
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "SaveRigHi": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "paired_fault_cluster_inference",
+      "B-RIG",
+      "cluster_ci95_saving_ms",
+      1
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "FaultWilcoxRigP": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "paired_fault_cluster_inference",
+      "B-RIG",
+      "fault_wilcoxon_holm_p"
+    ],
+    "fmt": ".4f",
+    "op": "identity"
+  },
+  "FaultWinsRig": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "paired_fault_cluster_inference",
+      "B-RIG",
+      "faults_ur_faster"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "FaultTiesRig": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "paired_fault_cluster_inference",
+      "B-RIG",
+      "faults_tied"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "EpAOneTwoRig": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "paired_fault_cluster_inference",
+      "B-RIG",
+      "episode_a12"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "EpAOneTwoGreedy": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "paired_fault_cluster_inference",
+      "CL-TAV-UR-IG",
+      "episode_a12"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetN": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "hypotheses"
+    ],
+    "fmt": "d",
+    "op": "length"
+  },
+  "ExactLB": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "calibrated_bellman_lb_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetOpt": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "B-OPTIMAL",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetOptTail": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "B-OPTIMAL",
+      "cvar95_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetOptRatio": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "B-OPTIMAL",
+      "empirical_to_analytical_ratio"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetUr": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "CL-TAV-UR",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetUrAnal": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "CL-TAV-UR",
+      "analytical_model_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetUrTail": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "CL-TAV-UR",
+      "cvar95_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetUrRatio": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "CL-TAV-UR",
+      "empirical_to_analytical_ratio"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetGreedy": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "CL-TAV-UR-IG",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetGreedyAnal": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "CL-TAV-UR-IG",
+      "analytical_model_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetGreedyTail": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "CL-TAV-UR-IG",
+      "cvar95_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetGreedyRatio": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "CL-TAV-UR-IG",
+      "empirical_to_analytical_ratio"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetRig": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "B-RIG",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetRigAnal": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "B-RIG",
+      "analytical_model_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetRigTail": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "B-RIG",
+      "cvar95_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetRigRatio": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "B-RIG",
+      "empirical_to_analytical_ratio"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetFixed": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "B-FIXED-EARLY",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetFixedAnal": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "B-FIXED-EARLY",
+      "analytical_model_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetFixedTail": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "B-FIXED-EARLY",
+      "cvar95_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetFixedRatio": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "B-FIXED-EARLY",
+      "empirical_to_analytical_ratio"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetMinimax": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "CL-TAV-MINIMAX",
+      "mean_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetMinimaxAnal": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "CL-TAV-MINIMAX",
+      "analytical_model_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetMinimaxTail": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "CL-TAV-MINIMAX",
+      "cvar95_ms"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SubsetMinimaxRatio": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r1_tail_risk",
+      "exact_dp_8_subset",
+      "metrics",
+      "CL-TAV-MINIMAX",
+      "empirical_to_analytical_ratio"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "BaseU": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r2_pareto_frontier",
+      "base_u_ms"
+    ],
+    "fmt": "g",
+    "op": "identity"
+  },
+  "SweepReps": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r2_pareto_frontier",
+      "episodes_per_fault"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "SweepHalfMis": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r2_pareto_frontier",
+      "frontier",
+      0,
+      "arms",
+      "CL-TAV-UR",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "SweepQtrMis": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r2_pareto_frontier",
+      "frontier",
+      1,
+      "arms",
+      "CL-TAV-UR",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "SweepNomMis": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r2_pareto_frontier",
+      "frontier",
+      2,
+      "arms",
+      "CL-TAV-UR",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "SweepNomMean": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r2_pareto_frontier",
+      "frontier",
+      2,
+      "arms",
+      "CL-TAV-UR",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "SweepNomFrozenMis": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r2_pareto_frontier",
+      "frontier",
+      2,
+      "arms",
+      "CL-TAV-UR-FROZEN",
+      "misdiagnosis_count"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "SweepOneFiveMean": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r2_pareto_frontier",
+      "frontier",
+      4,
+      "arms",
+      "CL-TAV-UR",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "SweepOneFiveRigMean": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r2_pareto_frontier",
+      "frontier",
+      4,
+      "arms",
+      "B-RIG",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "SweepOneFiveRigIso": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r2_pareto_frontier",
+      "frontier",
+      4,
+      "arms",
+      "B-RIG",
+      "isolation_rate"
+    ],
+    "fmt": ".1f",
+    "op": "percent"
+  },
+  "SweepTwoFiveMean": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r2_pareto_frontier",
+      "frontier",
+      6,
+      "arms",
+      "CL-TAV-UR",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "SweepThreeMean": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r2_pareto_frontier",
+      "frontier",
+      7,
+      "arms",
+      "CL-TAV-UR",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "SweepThreeFiveMean": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r2_pareto_frontier",
+      "frontier",
+      8,
+      "arms",
+      "CL-TAV-UR",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "SweepThreeFiveIso": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r2_pareto_frontier",
+      "frontier",
+      8,
+      "arms",
+      "CL-TAV-UR",
+      "isolation_rate"
+    ],
+    "fmt": ".1f",
+    "op": "percent"
+  },
+  "PriorN": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r3_heterogeneous_priors",
+      "regimes",
+      "uniform_17_matched",
+      "n_episodes"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "UniformSeventeenGain": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r3_heterogeneous_priors",
+      "regimes",
+      "uniform_17_matched",
+      "cltav_ur_gain_pct",
+      "B-RIG"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "NormalGain": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r3_heterogeneous_priors",
+      "regimes",
+      "high_normal_matched",
+      "cltav_ur_gain_pct",
+      "B-RIG"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "SkewedGain": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r3_heterogeneous_priors",
+      "regimes",
+      "zipf_matched",
+      "cltav_ur_gain_pct",
+      "B-RIG"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "MismatchGain": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r3_heterogeneous_priors",
+      "regimes",
+      "zipf_misspecified",
+      "cltav_ur_gain_pct",
+      "B-RIG"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "NoiseSeeds": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "calibration_mismatch_pm30",
+      "n_noise_seeds"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "WorstGain": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "calibration_mismatch_pm30",
+      "gain_vs_brig_worst_pct"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "RecGainSmall": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "recovery_cost_sensitivity",
+      0,
+      "gain_vs_rig_pct"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "RecGainLarge": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "recovery_cost_sensitivity",
+      3,
+      "gain_vs_rig_pct"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "RecHalfUrMs": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "recovery_cost_sensitivity",
+      0,
+      "arms",
+      "CL-TAV-UR",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "RecNomUrMs": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "recovery_cost_sensitivity",
+      1,
+      "arms",
+      "CL-TAV-UR",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "ReentrySmall": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "recovery_cost_sensitivity",
+      0,
+      "reentry_to_cbar_ratio"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "ReentryMid": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "recovery_cost_sensitivity",
+      2,
+      "reentry_to_cbar_ratio"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "ReentryLarge": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "recovery_cost_sensitivity",
+      3,
+      "reentry_to_cbar_ratio"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "ErrZeroGain": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "disruption_rate_sensitivity",
+      0,
+      "gain_vs_rig_pct"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "ErrZeroUrMs": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "disruption_rate_sensitivity",
+      0,
+      "arms",
+      "CL-TAV-UR",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "ErrZeroRigMs": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "disruption_rate_sensitivity",
+      0,
+      "arms",
+      "B-RIG",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "ErrHighGain": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r4_sensitivity",
+      "disruption_rate_sensitivity",
+      4,
+      "gain_vs_rig_pct"
+    ],
+    "fmt": ".2f",
+    "op": "identity"
+  },
+  "StateDivIgRigPct": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r5_initial_state_divergence",
+      "state_space_audit",
+      "b_ig_vs_b_rig_diff_pct"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "StateDivSwitchPct": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r5_initial_state_divergence",
+      "state_space_audit",
+      "ur_mode_vs_unknown_diff_pct"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "MidUrMs": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r5_initial_state_divergence",
+      "regimes",
+      "mid_session_full",
+      "CL-TAV-UR",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "MidSwitchMs": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r5_initial_state_divergence",
+      "regimes",
+      "mid_session_full",
+      "CL-TAV-UR-SWITCH",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "MidSwitchCount": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r5_initial_state_divergence",
+      "regimes",
+      "mid_session_full",
+      "CL-TAV-UR-SWITCH",
+      "post_error_probe_switches"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "AlarmIgMs": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r5_initial_state_divergence",
+      "regimes",
+      "passive_alarm_k8",
+      "B-IG",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "AlarmRigMs": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r5_initial_state_divergence",
+      "regimes",
+      "passive_alarm_k8",
+      "B-RIG",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "AlarmUrMs": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r5_initial_state_divergence",
+      "regimes",
+      "passive_alarm_k8",
+      "CL-TAV-UR",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "AlarmSwitchMs": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r5_initial_state_divergence",
+      "regimes",
+      "passive_alarm_k8",
+      "CL-TAV-UR-SWITCH",
+      "mean_ms"
+    ],
+    "fmt": ".1f",
+    "op": "identity"
+  },
+  "AlarmSwitchCount": {
+    "file": "ress_extension_results.json",
+    "path": [
+      "exp_r5_initial_state_divergence",
+      "regimes",
+      "passive_alarm_k8",
+      "CL-TAV-UR-SWITCH",
+      "post_error_probe_switches"
+    ],
+    "fmt": "d",
+    "op": "identity"
+  },
+  "FrozenMinS": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","frozen_dev_calibration","min_s_prob"],"fmt":".3f","op":"identity"},
+  "FrozenMinSTwoPlaces": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","frozen_dev_calibration","min_s_prob"],"fmt":".2f","op":"identity"},
+  "FrozenMinSFourPlaces": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","frozen_dev_calibration","min_s_prob"],"fmt":".4f","op":"identity"},
+  "CalibrationBranches": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","frozen_dev_calibration","total_probe_branches"],"fmt":"d","op":"identity"},
+  "TightCostMin": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","frozen_dev_calibration","tight_composite_cost_ms_min"],"fmt":".2f","op":"identity"},
+  "TightCostMax": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","frozen_dev_calibration","tight_composite_cost_ms_max"],"fmt":".2f","op":"identity"},
+  "TightCostMean": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","frozen_dev_calibration","tight_composite_cost_ms_mean"],"fmt":".2f","op":"identity"},
+  "ConservativeCostMin": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","frozen_dev_calibration","conservative_cost_ms_min"],"fmt":".2f","op":"identity"},
+  "ConservativeCostMax": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","frozen_dev_calibration","conservative_cost_ms_max"],"fmt":".2f","op":"identity"},
+  "ConservativeCostMean": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","frozen_dev_calibration","conservative_cost_ms_mean"],"fmt":".2f","op":"identity"},
+  "HubGapInfo": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","hub_reset_additivity_audit","gap_info_ms"],"fmt":".2f","op":"identity"},
+  "HubGapUpl": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","hub_reset_additivity_audit","gap_upl_ms"],"fmt":".2f","op":"identity"},
+  "CalHalfKappa": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",0,"kappa_u"],"fmt":".2f","op":"identity"},
+  "CalHalfMinS": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",0,"min_s_prob"],"fmt":".3f","op":"identity"},
+  "CalHalfMinSDetail": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",0,"min_s_prob"],"fmt":".4f","op":"identity"},
+  "CalHalfAmbCapN": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",0,"cap_0995_inc_binding_count"],"fmt":"d","op":"identity"},
+  "CalThreeQuartersKappa": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",1,"kappa_u"],"fmt":".2f","op":"identity"},
+  "CalThreeQuartersMinS": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",1,"min_s_prob"],"fmt":".3f","op":"identity"},
+  "CalThreeQuartersMinSDetail": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",1,"min_s_prob"],"fmt":".4f","op":"identity"},
+  "CalThreeQuartersAmbCapN": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",1,"cap_0995_inc_binding_count"],"fmt":"d","op":"identity"},
+  "CalOneKappa": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",2,"kappa_u"],"fmt":".2f","op":"identity"},
+  "CalOneMinS": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",2,"min_s_prob"],"fmt":".3f","op":"identity"},
+  "CalOneMinSDetail": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",2,"min_s_prob"],"fmt":".4f","op":"identity"},
+  "CalOneAmbCapN": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",2,"cap_0995_inc_binding_count"],"fmt":"d","op":"identity"},
+  "CalOneQuarterAboveKappa": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",3,"kappa_u"],"fmt":".2f","op":"identity"},
+  "CalOneQuarterAboveMinS": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",3,"min_s_prob"],"fmt":".3f","op":"identity"},
+  "CalOneQuarterAboveMinSDetail": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",3,"min_s_prob"],"fmt":".4f","op":"identity"},
+  "CalOneQuarterAboveAmbCapN": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",3,"cap_0995_inc_binding_count"],"fmt":"d","op":"identity"},
+  "CalOneHalfAboveKappa": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",4,"kappa_u"],"fmt":".2f","op":"identity"},
+  "CalOneHalfAboveMinS": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",4,"min_s_prob"],"fmt":".3f","op":"identity"},
+  "CalOneHalfAboveMinSDetail": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",4,"min_s_prob"],"fmt":".6f","op":"identity"},
+  "CalOneHalfAboveAmbCapN": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",4,"cap_0995_inc_binding_count"],"fmt":"d","op":"identity"},
+  "CalTwoKappa": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",5,"kappa_u"],"fmt":".2f","op":"identity"},
+  "CalTwoMinS": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",5,"min_s_prob"],"fmt":".3f","op":"identity"},
+  "CalTwoMinSDetail": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",5,"min_s_prob"],"fmt":".6f","op":"identity"},
+  "CalTwoAmbCapN": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",5,"cap_0995_inc_binding_count"],"fmt":"d","op":"identity"},
+  "CalTwoHalfKappa": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",6,"kappa_u"],"fmt":".2f","op":"identity"},
+  "CalTwoHalfMinS": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",6,"min_s_prob"],"fmt":".3f","op":"identity"},
+  "CalTwoHalfMinSDetail": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",6,"min_s_prob"],"fmt":".6f","op":"identity"},
+  "CalTwoHalfAmbCapN": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",6,"cap_0995_inc_binding_count"],"fmt":"d","op":"identity"},
+  "CalThreeKappa": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",7,"kappa_u"],"fmt":".2f","op":"identity"},
+  "CalThreeMinS": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",7,"min_s_prob"],"fmt":".3f","op":"identity"},
+  "CalThreeMinSDetail": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",7,"min_s_prob"],"fmt":".6f","op":"identity"},
+  "CalThreeAmbCapN": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",7,"cap_0995_inc_binding_count"],"fmt":"d","op":"identity"},
+  "CalThreeHalfKappa": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",8,"kappa_u"],"fmt":".2f","op":"identity"},
+  "CalThreeHalfMinS": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",8,"min_s_prob"],"fmt":".3f","op":"identity"},
+  "CalThreeHalfMinSDetail": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",8,"min_s_prob"],"fmt":".6f","op":"identity"},
+  "CalThreeHalfAmbCapN": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",8,"cap_0995_inc_binding_count"],"fmt":"d","op":"identity"},
+  "CalNominalEmptyBuckets": {"file":"ress_extension_results.json","path":["calibration_and_probe_audit","u_conditioned_dev_calibration_by_kappa",2,"empty_bucket_fallback_count"],"fmt":"d","op":"identity"},
+  "ProxySignP": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","paired_sign_test_p"],"fmt":".3f","op":"identity"},
+  "ProxyFaultWilcoxonP": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","fault_wilcoxon_p"],"fmt":".4f","op":"identity"},
+  "ProxyPairedSlower": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","ur_slower_than_rig_count"],"fmt":"d","op":"identity"},
+  "ProxyFixedTotalSteps": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","B-FIXED-EARLY","total_steps"],"fmt":"d","op":"identity"},
+  "ProxyFixedTotalInc": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","B-FIXED-EARLY","total_inc"],"fmt":"d","op":"identity"},
+  "ProxyFixedIncPct": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","B-FIXED-EARLY","inc_step_pct"],"fmt":".1f","op":"identity"},
+  "ProxyFixedCapUnresolved": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","B-FIXED-EARLY","cap_unresolved_count"],"fmt":"d","op":"identity"},
+  "ProxyFixedScaledMeanMs": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","B-FIXED-EARLY","scaled_nominal_equiv_mean_ms"],"fmt":".2f","op":"identity"},
+  "ProxyRigTotalSteps": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","B-RIG","total_steps"],"fmt":"d","op":"identity"},
+  "ProxyRigTotalInc": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","B-RIG","total_inc"],"fmt":"d","op":"identity"},
+  "ProxyRigIncPct": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","B-RIG","inc_step_pct"],"fmt":".1f","op":"identity"},
+  "ProxyRigCapUnresolved": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","B-RIG","cap_unresolved_count"],"fmt":"d","op":"identity"},
+  "ProxyRigScaledMeanMs": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","B-RIG","scaled_nominal_equiv_mean_ms"],"fmt":".2f","op":"identity"},
+  "ProxyUrTotalSteps": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","CL-TAV-UR","total_steps"],"fmt":"d","op":"identity"},
+  "ProxyUrTotalInc": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","CL-TAV-UR","total_inc"],"fmt":"d","op":"identity"},
+  "ProxyUrIncPct": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","CL-TAV-UR","inc_step_pct"],"fmt":".1f","op":"identity"},
+  "ProxyUrCapUnresolved": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","CL-TAV-UR","cap_unresolved_count"],"fmt":"d","op":"identity"},
+  "ProxyUrScaledMeanMs": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","proxy_loopback","CL-TAV-UR","scaled_nominal_equiv_mean_ms"],"fmt":".2f","op":"identity"},
+  "NetemSignP": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","paired_sign_test_p"],"fmt":".3f","op":"identity"},
+  "NetemFaultWilcoxonP": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","fault_wilcoxon_p"],"fmt":".4f","op":"identity"},
+  "NetemPairedSlower": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","ur_slower_than_rig_count"],"fmt":"d","op":"identity"},
+  "NetemFixedTotalSteps": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","B-FIXED-EARLY","total_steps"],"fmt":"d","op":"identity"},
+  "NetemFixedTotalInc": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","B-FIXED-EARLY","total_inc"],"fmt":"d","op":"identity"},
+  "NetemFixedIncPct": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","B-FIXED-EARLY","inc_step_pct"],"fmt":".1f","op":"identity"},
+  "NetemFixedCapUnresolved": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","B-FIXED-EARLY","cap_unresolved_count"],"fmt":"d","op":"identity"},
+  "NetemFixedScaledMeanMs": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","B-FIXED-EARLY","scaled_nominal_equiv_mean_ms"],"fmt":".2f","op":"identity"},
+  "NetemFixedIso": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","B-FIXED-EARLY","isolated_count"],"fmt":"d","op":"identity"},
+  "NetemRigTotalSteps": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","B-RIG","total_steps"],"fmt":"d","op":"identity"},
+  "NetemRigTotalInc": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","B-RIG","total_inc"],"fmt":"d","op":"identity"},
+  "NetemRigIncPct": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","B-RIG","inc_step_pct"],"fmt":".1f","op":"identity"},
+  "NetemRigCapUnresolved": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","B-RIG","cap_unresolved_count"],"fmt":"d","op":"identity"},
+  "NetemRigScaledMeanMs": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","B-RIG","scaled_nominal_equiv_mean_ms"],"fmt":".2f","op":"identity"},
+  "NetemRigIso": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","B-RIG","isolated_count"],"fmt":"d","op":"identity"},
+  "NetemUrTotalSteps": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","CL-TAV-UR","total_steps"],"fmt":"d","op":"identity"},
+  "NetemUrTotalInc": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","CL-TAV-UR","total_inc"],"fmt":"d","op":"identity"},
+  "NetemUrIncPct": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","CL-TAV-UR","inc_step_pct"],"fmt":".1f","op":"identity"},
+  "NetemUrCapUnresolved": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","CL-TAV-UR","cap_unresolved_count"],"fmt":"d","op":"identity"},
+  "NetemUrScaledMeanMs": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","CL-TAV-UR","scaled_nominal_equiv_mean_ms"],"fmt":".2f","op":"identity"},
+  "NetemUrIso": {"file":"ress_extension_results.json","path":["track1_full_denominator_audit","kernel_netem","CL-TAV-UR","isolated_count"],"fmt":"d","op":"identity"},
+  "TrajectoryIgDecisions": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","trajectory_and_hub_audit","b_ig_total_decisions"],"fmt":"d","op":"identity"},
+  "TrajectoryIgRigIdentical": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","trajectory_and_hub_audit","b_ig_vs_b_rig_identical_episodes"],"fmt":"d","op":"identity"},
+  "TrajectoryIgRigMismatches": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","trajectory_and_hub_audit","b_ig_vs_b_rig_step_mismatches"],"fmt":"d","op":"identity"},
+  "TrajectoryUrDecisions": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","trajectory_and_hub_audit","ur_total_decisions"],"fmt":"d","op":"identity"},
+  "TrajectoryUrErrors": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","trajectory_and_hub_audit","ur_total_error_events"],"fmt":"d","op":"identity"},
+  "TrajectoryUrSwitches": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","trajectory_and_hub_audit","ur_post_error_switches"],"fmt":"d","op":"identity"},
+  "TrajectoryUrSwitchIdentical": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","trajectory_and_hub_audit","ur_vs_switch_identical_episodes"],"fmt":"d","op":"identity"},
+  "TrajectoryMinKeepMarginMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","trajectory_and_hub_audit","min_post_error_keep_margin_ms"],"fmt":".2f","op":"identity"},
+  "HubAblationUrMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","trajectory_and_hub_audit","exact_hub_additive_ablation","ur_mean_ms"],"fmt":".2f","op":"identity"},
+  "HubAblationSwitchMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","trajectory_and_hub_audit","exact_hub_additive_ablation","ur_switch_mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwoUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H02","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwoUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H02","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwoRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H02","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwoRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H02","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultThreeUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H03","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultThreeUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H03","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultThreeRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H03","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultThreeRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H03","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultFourUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H04","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultFourUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H04","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultFourRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H04","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultFourRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H04","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultSixUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H06","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultSixUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H06","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultSixRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H06","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultSixRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H06","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultSevenUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H07","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultSevenUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H07","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultSevenRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H07","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultSevenRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H07","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultEightUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H08","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultEightUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H08","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultEightRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H08","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultEightRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H08","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultNineUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H09","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultNineUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H09","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultNineRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H09","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultNineRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H09","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultElevenUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H11","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultElevenUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H11","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultElevenRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H11","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultElevenRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H11","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultThirteenUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H13","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultThirteenUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H13","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultThirteenRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H13","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultThirteenRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H13","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultFourteenUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H14","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultFourteenUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H14","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultFourteenRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H14","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultFourteenRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H14","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultSixteenUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H16","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultSixteenUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H16","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultSixteenRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H16","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultSixteenRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H16","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultEighteenUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H18","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultEighteenUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H18","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultEighteenRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H18","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultEighteenRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H18","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultNineteenUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H19","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultNineteenUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H19","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultNineteenRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H19","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultNineteenRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H19","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwentyOneUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H21","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwentyOneUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H21","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwentyOneRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H21","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwentyOneRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H21","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwentyTwoUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H22","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwentyTwoUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H22","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwentyTwoRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H22","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwentyTwoRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H22","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwentyFourUrMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H24","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwentyFourUrTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","CL-TAV-UR","H24","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwentyFourRigMeanMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H24","mean_ms"],"fmt":".2f","op":"identity"},
+  "FaultTwentyFourRigTailMs": {"file":"ress_extension_results.json","path":["exp_r1_tail_risk","per_fault_summary","B-RIG","H24","cvar95_ms"],"fmt":".2f","op":"identity"},
+  "SweepThreeFiveRigIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",8,"arms","B-RIG","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepThreeFiveRigCapUnresolved": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",8,"arms","B-RIG","unresolved_cap_count"],"fmt":"d","op":"identity"},
+  "SweepThreeFiveRigIsoPct": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",8,"arms","B-RIG","isolation_rate"],"fmt":".2f","op":"percent"},
+  "PriorFullUniformHypotheses": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_25_unmasked","support_size"],"fmt":"d","op":"identity"},
+  "PriorFullUniformPlannerHypotheses": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_25_unmasked","planner_support_size"],"fmt":"d","op":"identity"},
+  "PriorFullUniformEpisodes": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_25_unmasked","n_episodes"],"fmt":"d","op":"identity"},
+  "PriorFullUniformGain": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_25_unmasked","cltav_ur_gain_pct","B-RIG"],"fmt":".2f","op":"identity"},
+  "PriorFullUniformFixedMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_25_unmasked","metrics","B-FIXED-EARLY","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullUniformRigMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_25_unmasked","metrics","B-RIG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullUniformUrMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_25_unmasked","metrics","CL-TAV-UR","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullUniformIgMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_25_unmasked","metrics","B-IG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullUniformGreedyMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_25_unmasked","metrics","CL-TAV-UR-IG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullUniformMinimaxMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_25_unmasked","metrics","CL-TAV-MINIMAX","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullUniformPairedCiLo": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_25_unmasked","paired_saving_vs_brig_ci95_ms",0],"fmt":".2f","op":"identity"},
+  "PriorFullUniformPairedCiHi": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_25_unmasked","paired_saving_vs_brig_ci95_ms",1],"fmt":".2f","op":"identity"},
+  "PriorFullHighNormalGain": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","high_normal_25_unmasked","cltav_ur_gain_pct","B-RIG"],"fmt":".2f","op":"identity"},
+  "PriorFullHighNormalFixedMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","high_normal_25_unmasked","metrics","B-FIXED-EARLY","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullHighNormalRigMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","high_normal_25_unmasked","metrics","B-RIG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullHighNormalUrMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","high_normal_25_unmasked","metrics","CL-TAV-UR","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullHighNormalIgMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","high_normal_25_unmasked","metrics","B-IG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullHighNormalGreedyMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","high_normal_25_unmasked","metrics","CL-TAV-UR-IG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullHighNormalMinimaxMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","high_normal_25_unmasked","metrics","CL-TAV-MINIMAX","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullHighNormalPairedCiLo": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","high_normal_25_unmasked","paired_saving_vs_brig_ci95_ms",0],"fmt":".2f","op":"identity"},
+  "PriorFullHighNormalPairedCiHi": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","high_normal_25_unmasked","paired_saving_vs_brig_ci95_ms",1],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMatchedGain": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_matched","cltav_ur_gain_pct","B-RIG"],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMatchedFixedMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_matched","metrics","B-FIXED-EARLY","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMatchedRigMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_matched","metrics","B-RIG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMatchedUrMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_matched","metrics","CL-TAV-UR","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMatchedIgMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_matched","metrics","B-IG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMatchedGreedyMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_matched","metrics","CL-TAV-UR-IG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMatchedMinimaxMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_matched","metrics","CL-TAV-MINIMAX","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMatchedPairedCiLo": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_matched","paired_saving_vs_brig_ci95_ms",0],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMatchedPairedCiHi": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_matched","paired_saving_vs_brig_ci95_ms",1],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMismatchedGain": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_misspecified","cltav_ur_gain_pct","B-RIG"],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMismatchedFixedMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_misspecified","metrics","B-FIXED-EARLY","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMismatchedRigMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_misspecified","metrics","B-RIG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMismatchedUrMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_misspecified","metrics","CL-TAV-UR","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMismatchedIgMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_misspecified","metrics","B-IG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMismatchedGreedyMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_misspecified","metrics","CL-TAV-UR-IG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMismatchedMinimaxMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_misspecified","metrics","CL-TAV-MINIMAX","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMismatchedPairedCiLo": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_misspecified","paired_saving_vs_brig_ci95_ms",0],"fmt":".2f","op":"identity"},
+  "PriorFullSkewMismatchedPairedCiHi": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","skewed_25_misspecified","paired_saving_vs_brig_ci95_ms",1],"fmt":".2f","op":"identity"},
+  "PriorReferenceUniformHypotheses": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_17_matched","support_size"],"fmt":"d","op":"identity"},
+  "PriorReferenceUniformPlannerHypotheses": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_17_matched","planner_support_size"],"fmt":"d","op":"identity"},
+  "PriorReferenceUniformRigMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_17_matched","metrics","B-RIG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorReferenceUniformUrMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_17_matched","metrics","CL-TAV-UR","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorReferenceUniformPairedCiLo": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_17_matched","paired_saving_vs_brig_ci95_ms",0],"fmt":".2f","op":"identity"},
+  "PriorReferenceUniformPairedCiHi": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","uniform_17_matched","paired_saving_vs_brig_ci95_ms",1],"fmt":".2f","op":"identity"},
+  "PriorReferenceHighNormalRigMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","high_normal_matched","metrics","B-RIG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorReferenceHighNormalUrMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","high_normal_matched","metrics","CL-TAV-UR","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorReferenceHighNormalPairedCiLo": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","high_normal_matched","paired_saving_vs_brig_ci95_ms",0],"fmt":".2f","op":"identity"},
+  "PriorReferenceHighNormalPairedCiHi": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","high_normal_matched","paired_saving_vs_brig_ci95_ms",1],"fmt":".2f","op":"identity"},
+  "PriorReferenceSkewMatchedRigMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","zipf_matched","metrics","B-RIG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorReferenceSkewMatchedUrMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","zipf_matched","metrics","CL-TAV-UR","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorReferenceSkewMatchedPairedCiLo": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","zipf_matched","paired_saving_vs_brig_ci95_ms",0],"fmt":".2f","op":"identity"},
+  "PriorReferenceSkewMatchedPairedCiHi": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","zipf_matched","paired_saving_vs_brig_ci95_ms",1],"fmt":".2f","op":"identity"},
+  "PriorReferenceSkewMismatchedRigMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","zipf_misspecified","metrics","B-RIG","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorReferenceSkewMismatchedUrMs": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","zipf_misspecified","metrics","CL-TAV-UR","mean_ms"],"fmt":".2f","op":"identity"},
+  "PriorReferenceSkewMismatchedPairedCiLo": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","zipf_misspecified","paired_saving_vs_brig_ci95_ms",0],"fmt":".2f","op":"identity"},
+  "PriorReferenceSkewMismatchedPairedCiHi": {"file":"ress_extension_results.json","path":["exp_r3_heterogeneous_priors","regimes","zipf_misspecified","paired_saving_vs_brig_ci95_ms",1],"fmt":".2f","op":"identity"},
+  "JitterFactorN": {"file":"ress_extension_results.json","path":["exp_r4_sensitivity","three_factor_attribution_jitter","n_episodes"],"fmt":"d","op":"identity"},
+  "JitterFactorRigMs": {"file":"ress_extension_results.json","path":["exp_r4_sensitivity","three_factor_attribution_jitter","b_rig_nominal_ms"],"fmt":".2f","op":"identity"},
+  "JitterFactorGreedyFrozenMs": {"file":"ress_extension_results.json","path":["exp_r4_sensitivity","three_factor_attribution_jitter","urig_frozen_ms"],"fmt":".2f","op":"identity"},
+  "JitterFactorRolloutFrozenMs": {"file":"ress_extension_results.json","path":["exp_r4_sensitivity","three_factor_attribution_jitter","ur_frozen_ms"],"fmt":".2f","op":"identity"},
+  "JitterFactorRolloutMatchedMs": {"file":"ress_extension_results.json","path":["exp_r4_sensitivity","three_factor_attribution_jitter","ur_u_matched_ms"],"fmt":".2f","op":"identity"},
+  "JitterFactorGreedyMatchedMs": {"file":"ress_extension_results.json","path":["exp_r4_sensitivity","three_factor_attribution_jitter","urig_u_matched_ms"],"fmt":".2f","op":"identity"},
+  "JitterResolvedCostGain": {"file":"ress_extension_results.json","path":["exp_r4_sensitivity","three_factor_attribution_jitter","resolved_cost_gain_pct"],"fmt":".2f","op":"identity"},
+  "JitterRolloutIncrementalGain": {"file":"ress_extension_results.json","path":["exp_r4_sensitivity","three_factor_attribution_jitter","rollout_frozen_incremental_gain_pct"],"fmt":".2f","op":"identity"},
+  "JitterCalibrationIncrementalGain": {"file":"ress_extension_results.json","path":["exp_r4_sensitivity","three_factor_attribution_jitter","u_matched_calibration_incremental_gain_pct"],"fmt":".2f","op":"identity"},
+  "JitterFactorTotalGain": {"file":"ress_extension_results.json","path":["exp_r4_sensitivity","three_factor_attribution_jitter","total_gain_vs_brig_pct"],"fmt":".2f","op":"identity"},
+  "StateAuditStates": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","state_space_audit","n_states_evaluated"],"fmt":"d","op":"identity"},
+  "StateAuditSubsets": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","state_space_audit","n_subsets_sampled"],"fmt":"d","op":"identity"},
+  "StateIgRigDifferences": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","state_space_audit","b_ig_vs_b_rig_diff_count"],"fmt":"d","op":"identity"},
+  "StateUrUnknownDifferences": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","state_space_audit","ur_mode_vs_unknown_diff_count"],"fmt":"d","op":"identity"},
+  "RegimeEpisodes": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","episodes_per_regime"],"fmt":"d","op":"identity"},
+  "ColdIgMs": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","cold_idle_full","B-IG","mean_ms"],"fmt":".1f","op":"identity"},
+  "ColdRigMs": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","cold_idle_full","B-RIG","mean_ms"],"fmt":".1f","op":"identity"},
+  "ColdSwitchCount": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","cold_idle_full","CL-TAV-UR-SWITCH","post_error_probe_switches"],"fmt":"d","op":"identity"},
+  "ColdSwitchMeanMs": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","cold_idle_full","CL-TAV-UR-SWITCH","mean_ms"],"fmt":".1f","op":"identity"},
+  "ColdIgMinusRigMs": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","cold_idle_full","paired_comparisons","big_minus_brig","mean_diff_ms"],"fmt":".2f","op":"identity"},
+  "ColdIgMinusRigWilcoxonP": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","cold_idle_full","paired_comparisons","big_minus_brig","fault_wilcoxon_p"],"fmt":".4f","op":"identity"},
+  "ColdIgMinusRigCiLo": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","cold_idle_full","paired_comparisons","big_minus_brig","cluster_ci95_diff_ms",0],"fmt":".2f","op":"identity"},
+  "ColdIgMinusRigCiHi": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","cold_idle_full","paired_comparisons","big_minus_brig","cluster_ci95_diff_ms",1],"fmt":".2f","op":"identity"},
+  "ColdUrMinusSwitchMs": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","cold_idle_full","paired_comparisons","ur_minus_switch","mean_diff_ms"],"fmt":".2f","op":"identity"},
+  "ColdUrMinusSwitchWilcoxonP": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","cold_idle_full","paired_comparisons","ur_minus_switch","fault_wilcoxon_p"],"fmt":".4f","op":"identity"},
+  "ColdUrMinusSwitchCiLo": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","cold_idle_full","paired_comparisons","ur_minus_switch","cluster_ci95_diff_ms",0],"fmt":".2f","op":"identity"},
+  "ColdUrMinusSwitchCiHi": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","cold_idle_full","paired_comparisons","ur_minus_switch","cluster_ci95_diff_ms",1],"fmt":".2f","op":"identity"},
+  "MidIgMs": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","mid_session_full","B-IG","mean_ms"],"fmt":".1f","op":"identity"},
+  "MidRigMs": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","mid_session_full","B-RIG","mean_ms"],"fmt":".1f","op":"identity"},
+  "MidSwitchInfoToIdle": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","mid_session_full","CL-TAV-UR-SWITCH","switch_mode_transitions","INFO->IDLE"],"fmt":"d","op":"identity"},
+  "MidSwitchUplToIdle": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","mid_session_full","CL-TAV-UR-SWITCH","switch_mode_transitions","UPL->IDLE"],"fmt":"d","op":"identity"},
+  "MidIgMinusRigMs": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","mid_session_full","paired_comparisons","big_minus_brig","mean_diff_ms"],"fmt":".2f","op":"identity"},
+  "MidIgMinusRigWilcoxonP": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","mid_session_full","paired_comparisons","big_minus_brig","fault_wilcoxon_p"],"fmt":".4f","op":"identity"},
+  "MidIgMinusRigCiLo": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","mid_session_full","paired_comparisons","big_minus_brig","cluster_ci95_diff_ms",0],"fmt":".2f","op":"identity"},
+  "MidIgMinusRigCiHi": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","mid_session_full","paired_comparisons","big_minus_brig","cluster_ci95_diff_ms",1],"fmt":".2f","op":"identity"},
+  "MidUrMinusSwitchMs": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","mid_session_full","paired_comparisons","ur_minus_switch","mean_diff_ms"],"fmt":".2f","op":"identity"},
+  "MidUrMinusSwitchWilcoxonP": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","mid_session_full","paired_comparisons","ur_minus_switch","fault_wilcoxon_p"],"fmt":".4f","op":"identity"},
+  "MidUrMinusSwitchCiLo": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","mid_session_full","paired_comparisons","ur_minus_switch","cluster_ci95_diff_ms",0],"fmt":".2f","op":"identity"},
+  "MidUrMinusSwitchCiHi": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","mid_session_full","paired_comparisons","ur_minus_switch","cluster_ci95_diff_ms",1],"fmt":".2f","op":"identity"},
+  "AlarmSwitchInfoToIdle": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","passive_alarm_k8","CL-TAV-UR-SWITCH","switch_mode_transitions","INFO->IDLE"],"fmt":"d","op":"identity"},
+  "AlarmSwitchUplToIdle": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","passive_alarm_k8","CL-TAV-UR-SWITCH","switch_mode_transitions","UPL->IDLE"],"fmt":"d","op":"identity"},
+  "AlarmSwitchUplToInfo": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","passive_alarm_k8","CL-TAV-UR-SWITCH","switch_mode_transitions","UPL->INFO"],"fmt":"d","op":"identity"},
+  "AlarmIgMinusRigMs": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","passive_alarm_k8","paired_comparisons","big_minus_brig","mean_diff_ms"],"fmt":".2f","op":"identity"},
+  "AlarmIgMinusRigWilcoxonP": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","passive_alarm_k8","paired_comparisons","big_minus_brig","fault_wilcoxon_p"],"fmt":".4f","op":"identity"},
+  "AlarmIgMinusRigCiLo": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","passive_alarm_k8","paired_comparisons","big_minus_brig","cluster_ci95_diff_ms",0],"fmt":".2f","op":"identity"},
+  "AlarmIgMinusRigCiHi": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","passive_alarm_k8","paired_comparisons","big_minus_brig","cluster_ci95_diff_ms",1],"fmt":".2f","op":"identity"},
+  "AlarmUrMinusSwitchMs": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","passive_alarm_k8","paired_comparisons","ur_minus_switch","mean_diff_ms"],"fmt":".2f","op":"identity"},
+  "AlarmUrMinusSwitchWilcoxonP": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","passive_alarm_k8","paired_comparisons","ur_minus_switch","fault_wilcoxon_p"],"fmt":".4f","op":"identity"},
+  "AlarmUrMinusSwitchCiLo": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","passive_alarm_k8","paired_comparisons","ur_minus_switch","cluster_ci95_diff_ms",0],"fmt":".2f","op":"identity"},
+  "AlarmUrMinusSwitchCiHi": {"file":"ress_extension_results.json","path":["exp_r5_initial_state_divergence","regimes","passive_alarm_k8","paired_comparisons","ur_minus_switch","cluster_ci95_diff_ms",1],"fmt":".2f","op":"identity"},
+  "LoopbackFaults": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","n_faults"],"fmt":"d","op":"identity"},
+  "LoopbackRepeats": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","repeats"],"fmt":"d","op":"identity"},
+  "LoopbackStepCap": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","step_cap"],"fmt":"d","op":"identity"},
+  "LoopbackTimeScale": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","time_scale"],"fmt":".2f","op":"identity"},
+  "LoopbackEpisodes": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","n_episodes"],"fmt":"d","op":"identity"},
+  "LoopbackUrWallMeanMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","mean_wall_clock_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackUrWallMedianMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","median_wall_clock_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackUrWallIqrMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","iqr_wall_clock_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackUrWallTailMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","cvar95_wall_clock_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackUrScaledMeanMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","scaled_nominal_equiv_mean_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackUrIsolated": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","isolated_count"],"fmt":"d","op":"identity"},
+  "LoopbackUrSingletonStops": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","online_singleton_stop_count"],"fmt":"d","op":"identity"},
+  "LoopbackUrMisdiagnosed": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","misdiagnosis_count"],"fmt":"d","op":"identity"},
+  "LoopbackUrCapUnresolved": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","cap_unresolved_count"],"fmt":"d","op":"identity"},
+  "LoopbackUrRetained": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","retained_count"],"fmt":"d","op":"identity"},
+  "LoopbackUrMeanRecovers": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","mean_recovers"],"fmt":".2f","op":"identity"},
+  "LoopbackUrMeanErrors": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","mean_errors"],"fmt":".2f","op":"identity"},
+  "LoopbackUrMeanPackets": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","mean_wire_packets"],"fmt":".2f","op":"identity"},
+  "LoopbackUrMeanSteps": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","mean_steps"],"fmt":".2f","op":"identity"},
+  "LoopbackUrTotalRecovers": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","total_recovers"],"fmt":"d","op":"identity"},
+  "LoopbackUrTotalInc": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","total_inc"],"fmt":"d","op":"identity"},
+  "LoopbackUrTotalSteps": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","total_steps"],"fmt":"d","op":"identity"},
+  "LoopbackUrIncPct": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","inc_step_pct"],"fmt":".1f","op":"identity"},
+  "LoopbackUrWallClusterCiLo": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","fault_cluster_ci95_ms",0],"fmt":".2f","op":"identity"},
+  "LoopbackUrWallClusterCiHi": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","fault_cluster_ci95_ms",1],"fmt":".2f","op":"identity"},
+  "LoopbackUrInSlotFirst": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","execution_slot_counts",0],"fmt":"d","op":"identity"},
+  "LoopbackUrInSlotSecond": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","execution_slot_counts",1],"fmt":"d","op":"identity"},
+  "LoopbackUrInSlotThird": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","CL-TAV-UR","execution_slot_counts",2],"fmt":"d","op":"identity"},
+  "LoopbackRigWallMeanMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","mean_wall_clock_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackRigWallMedianMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","median_wall_clock_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackRigWallIqrMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","iqr_wall_clock_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackRigWallTailMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","cvar95_wall_clock_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackRigScaledMeanMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","scaled_nominal_equiv_mean_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackRigIsolated": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","isolated_count"],"fmt":"d","op":"identity"},
+  "LoopbackRigSingletonStops": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","online_singleton_stop_count"],"fmt":"d","op":"identity"},
+  "LoopbackRigMisdiagnosed": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","misdiagnosis_count"],"fmt":"d","op":"identity"},
+  "LoopbackRigCapUnresolved": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","cap_unresolved_count"],"fmt":"d","op":"identity"},
+  "LoopbackRigRetained": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","retained_count"],"fmt":"d","op":"identity"},
+  "LoopbackRigMeanRecovers": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","mean_recovers"],"fmt":".2f","op":"identity"},
+  "LoopbackRigMeanErrors": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","mean_errors"],"fmt":".2f","op":"identity"},
+  "LoopbackRigMeanPackets": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","mean_wire_packets"],"fmt":".2f","op":"identity"},
+  "LoopbackRigMeanSteps": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","mean_steps"],"fmt":".2f","op":"identity"},
+  "LoopbackRigTotalRecovers": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","total_recovers"],"fmt":"d","op":"identity"},
+  "LoopbackRigTotalInc": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","total_inc"],"fmt":"d","op":"identity"},
+  "LoopbackRigTotalSteps": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","total_steps"],"fmt":"d","op":"identity"},
+  "LoopbackRigIncPct": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","inc_step_pct"],"fmt":".1f","op":"identity"},
+  "LoopbackRigWallClusterCiLo": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","fault_cluster_ci95_ms",0],"fmt":".2f","op":"identity"},
+  "LoopbackRigWallClusterCiHi": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","fault_cluster_ci95_ms",1],"fmt":".2f","op":"identity"},
+  "LoopbackRigInSlotFirst": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","execution_slot_counts",0],"fmt":"d","op":"identity"},
+  "LoopbackRigInSlotSecond": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","execution_slot_counts",1],"fmt":"d","op":"identity"},
+  "LoopbackRigInSlotThird": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-RIG","execution_slot_counts",2],"fmt":"d","op":"identity"},
+  "LoopbackFixedWallMeanMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","mean_wall_clock_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackFixedWallMedianMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","median_wall_clock_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackFixedWallIqrMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","iqr_wall_clock_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackFixedWallTailMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","cvar95_wall_clock_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackFixedScaledMeanMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","scaled_nominal_equiv_mean_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackFixedIsolated": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","isolated_count"],"fmt":"d","op":"identity"},
+  "LoopbackFixedSingletonStops": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","online_singleton_stop_count"],"fmt":"d","op":"identity"},
+  "LoopbackFixedMisdiagnosed": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","misdiagnosis_count"],"fmt":"d","op":"identity"},
+  "LoopbackFixedCapUnresolved": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","cap_unresolved_count"],"fmt":"d","op":"identity"},
+  "LoopbackFixedRetained": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","retained_count"],"fmt":"d","op":"identity"},
+  "LoopbackFixedMeanRecovers": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","mean_recovers"],"fmt":".2f","op":"identity"},
+  "LoopbackFixedMeanErrors": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","mean_errors"],"fmt":".2f","op":"identity"},
+  "LoopbackFixedMeanPackets": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","mean_wire_packets"],"fmt":".2f","op":"identity"},
+  "LoopbackFixedMeanSteps": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","mean_steps"],"fmt":".2f","op":"identity"},
+  "LoopbackFixedTotalRecovers": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","total_recovers"],"fmt":"d","op":"identity"},
+  "LoopbackFixedTotalInc": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","total_inc"],"fmt":"d","op":"identity"},
+  "LoopbackFixedTotalSteps": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","total_steps"],"fmt":"d","op":"identity"},
+  "LoopbackFixedIncPct": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","inc_step_pct"],"fmt":".1f","op":"identity"},
+  "LoopbackFixedWallClusterCiLo": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","fault_cluster_ci95_ms",0],"fmt":".2f","op":"identity"},
+  "LoopbackFixedWallClusterCiHi": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","fault_cluster_ci95_ms",1],"fmt":".2f","op":"identity"},
+  "LoopbackFixedInSlotFirst": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","execution_slot_counts",0],"fmt":"d","op":"identity"},
+  "LoopbackFixedInSlotSecond": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","execution_slot_counts",1],"fmt":"d","op":"identity"},
+  "LoopbackFixedInSlotThird": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","summary","B-FIXED-EARLY","execution_slot_counts",2],"fmt":"d","op":"identity"},
+  "LoopbackVsRigGain": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-RIG","gain_pct"],"fmt":".2f","op":"identity"},
+  "LoopbackVsRigSavingMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-RIG","mean_saving_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackVsRigHolmP": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-RIG","fault_wilcoxon_holm_p"],"fmt":".4f","op":"identity"},
+  "LoopbackVsRigWilcoxonP": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-RIG","fault_wilcoxon_p"],"fmt":".4f","op":"identity"},
+  "LoopbackVsRigPairedWins": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-RIG","episode_ur_faster"],"fmt":"d","op":"identity"},
+  "LoopbackVsRigPairedLosses": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-RIG","episode_ur_slower"],"fmt":"d","op":"identity"},
+  "LoopbackVsRigSignP": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-RIG","episode_sign_test_p"],"fmt":".4f","op":"identity"},
+  "LoopbackVsRigFaultWins": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-RIG","faults_ur_faster"],"fmt":"d","op":"identity"},
+  "LoopbackVsRigFaultTies": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-RIG","faults_tied"],"fmt":"d","op":"identity"},
+  "LoopbackVsRigSavingCiLo": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-RIG","cluster_ci95_saving_ms",0],"fmt":".1f","op":"identity"},
+  "LoopbackVsRigSavingCiHi": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-RIG","cluster_ci95_saving_ms",1],"fmt":".1f","op":"identity"},
+  "LoopbackVsFixedGain": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-FIXED-EARLY","gain_pct"],"fmt":".2f","op":"identity"},
+  "LoopbackVsFixedSavingMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-FIXED-EARLY","mean_saving_ms"],"fmt":".2f","op":"identity"},
+  "LoopbackVsFixedHolmP": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-FIXED-EARLY","fault_wilcoxon_holm_p"],"fmt":".4f","op":"identity"},
+  "LoopbackVsFixedWilcoxonP": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-FIXED-EARLY","fault_wilcoxon_p"],"fmt":".4f","op":"identity"},
+  "LoopbackVsFixedPairedWins": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-FIXED-EARLY","episode_ur_faster"],"fmt":"d","op":"identity"},
+  "LoopbackVsFixedPairedLosses": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-FIXED-EARLY","episode_ur_slower"],"fmt":"d","op":"identity"},
+  "LoopbackVsFixedSignP": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-FIXED-EARLY","episode_sign_test_p"],"fmt":".4f","op":"identity"},
+  "LoopbackVsFixedFaultWins": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-FIXED-EARLY","faults_ur_faster"],"fmt":"d","op":"identity"},
+  "LoopbackVsFixedFaultTies": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-FIXED-EARLY","faults_tied"],"fmt":"d","op":"identity"},
+  "LoopbackVsFixedSavingCiLo": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-FIXED-EARLY","cluster_ci95_saving_ms",0],"fmt":".1f","op":"identity"},
+  "LoopbackVsFixedSavingCiHi": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","paired_inference","B-FIXED-EARLY","cluster_ci95_saving_ms",1],"fmt":".1f","op":"identity"},
+  "LoopbackSlotFirstMeanMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","slot_order_audit_mean_ms","slot_0"],"fmt":".2f","op":"identity"},
+  "LoopbackSlotSecondMeanMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","slot_order_audit_mean_ms","slot_1"],"fmt":".2f","op":"identity"},
+  "LoopbackSlotThirdMeanMs": {"file":"ress_extension_results.json","path":["exp_r6_randomized_loopback","slot_order_audit_mean_ms","slot_2"],"fmt":".2f","op":"identity"},
+  "SweepHalfMatchedIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",0,"arms","CL-TAV-UR","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepHalfFrozenIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",0,"arms","CL-TAV-UR-FROZEN","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepHalfRigIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",0,"arms","B-RIG","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepHalfMarginMs": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",0,"declared_u_ms"],"fmt":".0f","op":"identity"},
+  "SweepThreeQuartersMatchedIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",1,"arms","CL-TAV-UR","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepThreeQuartersFrozenIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",1,"arms","CL-TAV-UR-FROZEN","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepThreeQuartersRigIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",1,"arms","B-RIG","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepThreeQuartersMarginMs": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",1,"declared_u_ms"],"fmt":".0f","op":"identity"},
+  "SweepOneMatchedIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",2,"arms","CL-TAV-UR","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepOneFrozenIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",2,"arms","CL-TAV-UR-FROZEN","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepOneRigIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",2,"arms","B-RIG","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepOneMarginMs": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",2,"declared_u_ms"],"fmt":".0f","op":"identity"},
+  "SweepOneQuarterAboveMatchedIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",3,"arms","CL-TAV-UR","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepOneQuarterAboveFrozenIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",3,"arms","CL-TAV-UR-FROZEN","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepOneQuarterAboveRigIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",3,"arms","B-RIG","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepOneQuarterAboveMarginMs": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",3,"declared_u_ms"],"fmt":".0f","op":"identity"},
+  "SweepOneHalfAboveMatchedIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",4,"arms","CL-TAV-UR","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepOneHalfAboveFrozenIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",4,"arms","CL-TAV-UR-FROZEN","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepOneHalfAboveRigIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",4,"arms","B-RIG","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepOneHalfAboveMarginMs": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",4,"declared_u_ms"],"fmt":".0f","op":"identity"},
+  "SweepTwoMatchedIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",5,"arms","CL-TAV-UR","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepTwoFrozenIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",5,"arms","CL-TAV-UR-FROZEN","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepTwoRigIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",5,"arms","B-RIG","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepTwoMarginMs": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",5,"declared_u_ms"],"fmt":".0f","op":"identity"},
+  "SweepTwoHalfMatchedIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",6,"arms","CL-TAV-UR","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepTwoHalfFrozenIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",6,"arms","CL-TAV-UR-FROZEN","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepTwoHalfRigIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",6,"arms","B-RIG","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepTwoHalfMarginMs": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",6,"declared_u_ms"],"fmt":".0f","op":"identity"},
+  "SweepThreeMatchedIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",7,"arms","CL-TAV-UR","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepThreeFrozenIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",7,"arms","CL-TAV-UR-FROZEN","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepThreeRigIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",7,"arms","B-RIG","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepThreeMarginMs": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",7,"declared_u_ms"],"fmt":".0f","op":"identity"},
+  "SweepThreeHalfMatchedIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",8,"arms","CL-TAV-UR","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepThreeHalfFrozenIsolated": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",8,"arms","CL-TAV-UR-FROZEN","isolated_count"],"fmt":"d","op":"identity"},
+  "SweepThreeHalfMarginMs": {"file":"ress_extension_results.json","path":["exp_r2_pareto_frontier","frontier",8,"declared_u_ms"],"fmt":".0f","op":"identity"},
+  "ErrZeroMatchedIncrementalGain": {"file":"ress_extension_results.json","path":["exp_r4_sensitivity","disruption_rate_sensitivity",0,"u_matching_incremental_gain_pct"],"fmt":".2f","op":"identity"},
+  "ErrZeroFrozenGain": {"file":"ress_extension_results.json","path":["exp_r4_sensitivity","disruption_rate_sensitivity",0,"frozen_gain_vs_rig_pct"],"fmt":".2f","op":"identity"},
+  "ErrZeroFrozenUrMs": {"file":"ress_extension_results.json","path":["exp_r4_sensitivity","disruption_rate_sensitivity",0,"arms","CL-TAV-UR-FROZEN","mean_ms"],"fmt":".2f","op":"identity"},
+  "AblAmbOnlyMs": {"file":"ress_component_ablation.json","path":["pooled_track2_1920","ABL-AMB-ONLY","mean_ms"],"fmt":".2f","op":"identity"},
+  "AblAmbOnlyGain": {"file":"ress_component_ablation.json","path":["pooled_track2_1920","ABL-AMB-ONLY","gain_vs_brig_pct"],"fmt":".2f","op":"identity"},
+  "AblAmbOnlyLost": {"file":"ress_component_ablation.json","path":["pooled_track2_1920","ABL-AMB-ONLY","misdiagnosis_count"],"fmt":"d","op":"identity"},
+  "AblRecOnlyIgMs": {"file":"ress_component_ablation.json","path":["pooled_track2_1920","ABL-REC-ONLY-IG","mean_ms"],"fmt":".2f","op":"identity"},
+  "AblRecOnlyIgGain": {"file":"ress_component_ablation.json","path":["pooled_track2_1920","ABL-REC-ONLY-IG","gain_vs_brig_pct"],"fmt":".2f","op":"identity"},
+  "AblRecOnlyMs": {"file":"ress_component_ablation.json","path":["pooled_track2_1920","ABL-REC-ONLY","mean_ms"],"fmt":".2f","op":"identity"},
+  "AblRecOnlyGain": {"file":"ress_component_ablation.json","path":["pooled_track2_1920","ABL-REC-ONLY","gain_vs_brig_pct"],"fmt":".2f","op":"identity"},
+  "AblRecOnlyLost": {"file":"ress_component_ablation.json","path":["pooled_track2_1920","ABL-REC-ONLY","misdiagnosis_count"],"fmt":"d","op":"identity"},
+  "AblPooledMs": {"file":"ress_component_ablation.json","path":["pooled_track2_1920","ABL-POOLED","mean_ms"],"fmt":".2f","op":"identity"},
+  "AblPooledGain": {"file":"ress_component_ablation.json","path":["pooled_track2_1920","ABL-POOLED","gain_vs_brig_pct"],"fmt":".2f","op":"identity"},
+  "AblJitAmbOnlyMs": {"file":"ress_component_ablation.json","path":["jitter_u18_matched_640","ABL-AMB-ONLY","mean_ms"],"fmt":".2f","op":"identity"},
+  "AblJitAmbOnlyGain": {"file":"ress_component_ablation.json","path":["jitter_u18_matched_640","ABL-AMB-ONLY","gain_vs_brig_pct"],"fmt":".2f","op":"identity"},
+  "AblJitRecOnlyMs": {"file":"ress_component_ablation.json","path":["jitter_u18_matched_640","ABL-REC-ONLY","mean_ms"],"fmt":".2f","op":"identity"},
+  "AblJitRecOnlyIgMs": {"file":"ress_component_ablation.json","path":["jitter_u18_matched_640","ABL-REC-ONLY-IG","mean_ms"],"fmt":".2f","op":"identity"},
+  "AblJitRecOnlyIgGain": {"file":"ress_component_ablation.json","path":["jitter_u18_matched_640","ABL-REC-ONLY-IG","gain_vs_brig_pct"],"fmt":".2f","op":"identity"},
+  "AblJitPooledMs": {"file":"ress_component_ablation.json","path":["jitter_u18_matched_640","ABL-POOLED","mean_ms"],"fmt":".2f","op":"identity"},
+  "AblJitUrMs": {"file":"ress_component_ablation.json","path":["jitter_u18_matched_640","CL-TAV-UR","mean_ms"],"fmt":".2f","op":"identity"},
+  "AblJitUrGain": {"file":"ress_component_ablation.json","path":["jitter_u18_matched_640","CL-TAV-UR","gain_vs_brig_pct"],"fmt":".2f","op":"identity"},
+  "AblUrMemoStates": {"file":"ress_component_ablation.json","path":["pooled_track2_1920","CL-TAV-UR","memo_value_states"],"fmt":"d","op":"identity"},
+  "AblUrCpuPerEpMs": {"file":"ress_component_ablation.json","path":["pooled_track2_1920","CL-TAV-UR","planner_cpu_per_episode_ms"],"fmt":".3f","op":"identity"}
+}

@@ -1,0 +1,481 @@
+\ifdefined\pdfminorversion\pdfminorversion=7\fi
+\PassOptionsToPackage{hypertexnames=false}{hyperref}
+\documentclass[review,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{lineno}
+\setlength{\emergencystretch}{2.5em}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\bottomfraction}{.90}
+\renewcommand{\textfraction}{.06}
+\renewcommand{\floatpagefraction}{.88}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,tabularx,array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{placeins}
+\algrenewcommand\alglinenumber[1]{\footnotesize #1}
+\usepackage[hidelinks]{hyperref}
+\pdfstringdefDisableCommands{\def\corref#1{}\def\cnotenum#1{}}
+\graphicspath{{figures/}}
+\journal{Reliability Engineering \& System Safety}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\input{results_values}
+\newcommand{\ur}{CL-TAV-UR}
+\newcommand{\rig}{B-RIG}
+\newcommand{\figasset}[3]{\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.73\textheight,keepaspectratio]{#1}
+\caption{#2}\label{#3}\end{figure}}
+
+\begin{document}
+\begin{frontmatter}
+\title{Pricing resolved diagnostic tests under timing ambiguity and costly session recovery: An ARINC 615A-inspired data-loading study}
+\author[sh]{Chi Zhang\corref{cor1}}
+\ead{ChiZhang0727@gmail.com}
+\author[sh]{Zeyu Ma}
+\author[sh]{Xinsheng Gao}
+\cortext[cor1]{Corresponding author.}
+\address[sh]{Shanghai Civil Avionics System Co., Ltd., 666 Zixing Road, Minhang District, Shanghai 200241, China}
+
+\begin{abstract}
+In stateful avionics testing, even-splitting probes can still inflate diagnostic time when jitter yields inconclusive verdicts or session loss forces abort, cooldown, and re-entry handshakes. We price the expected cost of a \emph{decisive answer} rather than a single probe. On an ARINC~615A-3--inspired benchmark, Closed-Loop Timing-Aware Verification with Uncertainty- and Recovery-aware Rollout (\ur{}) pairs branch-conditioned resolved costs with one-step rollout. Across $\PooledN$ virtual episodes (\HeldFaults{} held-out faults, \ProfileCount{} profiles), \ur{} cut mean cost by \MeanGain\% and $\mathrm{CVaR}_{0.95}$ by \TailGain\% vs.\ multimode rollout (\rig{}), with $\WrongUr/\PooledN$ ($0.83\%$) wrong-singleton stops---all on \texttt{P\_HELD\_HEAVY} ($2.50\%$ vs.\ $5.00\%$). Against an ambiguity-only comparator ($c_t/s$), \ur{} leads under pooled calibration (\MeanUr{} vs.\ \AblAmbOnlyMs{}~ms), while ambiguity-only edges \ur{} under $U$-matched calibration (\AblJitAmbOnlyMs{} vs.\ \AblJitUrMs{}~ms). In randomized UDP loopback ($\LoopbackEpisodes$ runs/policy), \ur{} cut wall-clock time by $\ge\LoopbackVsRigGain\%$ (censored by $\LoopbackRigCapUnresolved/80$ \rig{} truncations; Holm $p = \LoopbackVsRigHolmP$) and raised isolation from $\LoopbackRigIsolated/\LoopbackEpisodes$ to $\LoopbackUrIsolated/\LoopbackEpisodes$; WSL2 \texttt{tc netem} ($\KernelN$ runs) showed no detectable difference ($p = \NetemSignP$). At tested spike-grid points ($\kappa_U \ge 1.00$), $0/480$ losses occurred per point up to $180$-step truncation.
+\end{abstract}
+
+\begin{highlights}
+\item Prices resolved diagnostic answers under timing ambiguity and session recovery.
+\item Conditional step-cost rollout is no worse than its base policy in the model.
+\item Cuts randomized loopback time 50.7\% with 80/80 isolation; mild netem stays flat.
+\item Cuts virtual mean cost 37.3\% and CVaR0.95 40.7\% across 16 held-out faults.
+\item No candidate loss observed at tested spike-grid points (margin >= 1x).
+\end{highlights}
+
+\begin{keyword}
+Sequential fault diagnosis \sep timed testing \sep rollout \sep session recovery cost \sep timing uncertainty \sep avionics data loading
+\end{keyword}
+\end{frontmatter}
+\linenumbers
+
+\section{Introduction}
+ARINC~615A-3 describes software loading over Ethernet, and airborne loading tests exercise normal, interrupted, and version-conflicting transfers \cite{arinc615a,marques2021}. We use loader-inspired sessions to study how an automated diagnostic controller should select its next active probe over User Datagram Protocol (UDP) and Trivial File Transfer Protocol (TFTP) \cite{rfc1350,rfc2347}. A syntactically valid reply arriving near a protocol deadline can leave both timely and late target execution consistent with the measured round-trip time \cite{taleb2023,franzle2026}. Withholding judgment (\texttt{INCONCLUSIVE}) preserves the active candidate set at the expense of another trial. Session loss imposes a steeper penalty: in our benchmark, an upload timeout or a reported target abort moves the controller to \texttt{UNKNOWN}, forcing a protocol abort, a programmed retry cooldown, and mode re-entry handshakes before probing can resume.
+
+Classical sequential fault diagnosis ranks tests by information gain per unit of nominal invocation or mode-switching cost \cite{pattipati1990,tu2003,ruan2004}. That accounting equates the cost of \emph{invoking} a probe once with the cost of \emph{resolving} its diagnostic branch. When timing ambiguity and session loss coexist, non-resolving trials multiply recovery exposure and can invert probe rankings. Consider a two-probe choice from an active upload session over equally weighted candidates $H$ where recovering from \texttt{UNKNOWN} back to upload mode costs $r_{uk}=350$~ms. Suppose an aggressive composite probe $t_{\mathrm{agg}}$ splits $H$ evenly ($1$~bit), has nominal execution time $c_{\mathrm{agg}}=30$~ms, triggers session loss with probability $e=0.20$, and yields an inconclusive timing interval given no error with probability $a=0.50$, giving per-trial resolution probability $s=(1-0.20)(1-0.50)=0.40$. Suppose a conservative probe $t_{\mathrm{safe}}$ also splits $H$ evenly ($1$~bit) with longer nominal execution time $c_{\mathrm{safe}}=50$~ms, zero session-loss risk ($e=0$), and low ambiguity ($a=0.05$, $s=0.95$). A nominal-cost selector prefers $t_{\mathrm{agg}}$ ($1/30 = 0.033$~bit/ms) over $t_{\mathrm{safe}}$ ($1/50 = 0.020$~bit/ms). Yet under repeated execution until resolution, $t_{\mathrm{agg}}$ requires $1/0.40 = 2.5$ expected trials and spends $(30 + 0.20 \times 350)/0.40 = 250.0$~ms per decisive answer, whereas $t_{\mathrm{safe}}$ resolves in $50/0.95 = 52.6$~ms---nearly a fivefold reversal.
+
+This paper examines when comparing the expected cost of a \emph{decisive answer} rather than a single probe transmission improves sequential fault localization, and identifies the operating regimes where that advantage vanishes. We evaluate this principle on an ARINC~615A-3--inspired data-loading benchmark spanning \DevFaults{} development faults, \HeldFaults{} held-out faults, and a nominal target (modeling loader session phases and fault mechanisms rather than certifying airborne hardware). Our contributions are fourfold:
+\begin{enumerate}
+\item \textbf{Separated observation and session-control model:} We couple a four-outcome observation gate (\texttt{PASS}, \texttt{FAIL}, \texttt{INCONCLUSIVE}, \texttt{ERROR}) with a four-mode session model, establishing the bounded-delay condition for candidate retention (Proposition~\ref{prop:retention}) and organizing the 24 single-fault catalog by IEC~60812:2018 functional failure modes \cite{iec60812}.
+\item \textbf{Conditional resolved-cost pricing, rollout, and switching analysis:} Under a repeat-until-resolve (A-RUR) planning model, we derive a branch-conditioned resolution cost that avoids pooled-ratio bias and pair it with one-step rollout in Closed-Loop Timing-Aware Verification with Uncertainty- and Recovery-aware Rollout (\ur{}), proving model non-degradation (Theorem~\ref{thm:rollout}) and an exact existential criterion for post-error probe switching (Proposition~\ref{prop:hub}).
+\item \textbf{Multi-tier physical and virtual evaluation:} We compare three representative policies in local UDP loopback wall-clock experiments (Stage-3 fixed-order proxy, an $\LoopbackEpisodes$-run randomized-block proxy across all \LoopbackFaults{} held-out faults, and a WSL2 Linux \texttt{tc netem} kernel cross-check), eight online policies plus component ablations in controlled virtual-time experiments with fault-cluster confidence intervals and $\mathrm{CVaR}_{0.95}$ \cite{rockafellar2000}, and exact Bellman dynamic programming on an $\SubsetN$-hypothesis subset.
+\item \textbf{Margin calibration and operating-boundary mapping:} Using development-only margin-matched calibration, we map the transition from under-margined candidate loss to $180$-step cap truncation, alongside sequential three-factor and component attribution (ambiguity $1/s$, recovery $r_u$, pooled-ratio approximation, rollout, and calibration matching) and sweeps over unmasked $25$-hypothesis priors, $\pm 30\%$ calibration noise, target abort rates, and mid-session initial states.
+\end{enumerate}
+Sections~\ref{sec:related}--\ref{sec:method} review related work and develop the architecture, interval gate, and rollout model; Sections~\ref{sec:setup}--\ref{sec:discussion} detail the functional failure catalog, experimental results, and validity boundaries.
+
+\section{Related work}\label{sec:related}
+\subsection{Sequential fault diagnosis and multimode test sequencing}
+Optimal test sequencing over a fault--test dependency matrix ($D$-matrix) is NP-hard \cite{pattipati1990}. Pattipati and Alexandridis \cite{pattipati1990} combined $\mathrm{AO}^*$ search with one-step Shannon information gain per unit test cost. Subsequent work incorporated precedence constraints, asymmetric setup costs, and multi-outcome test extensions \cite{raghavan1999}, unreliable false-alarm/missed-detection probabilities $(P_d, P_f)$ \cite{raghavan1999unreliable}, and multiple-fault isolation \cite{shakeri2000}. To overcome greedy myopia without exponential dynamic-programming tables, Tu and Pattipati \cite{tu2003} introduced one-step rollout (\texttt{RIG}) with sequential policy improvement on deterministic tests and Bayesian extensions for unreliable tests. Ruan et al. \cite{ruan2004} extended rollout to multimode test sequencing (\texttt{MMTS}) via an explicit mode-switching cost matrix $R = [r_{lk}]$.
+
+Recent studies in \emph{Reliability Engineering \& System Safety} have scaled offline strategy generation for large systems. Wang et al. \cite{wang2022ress} combined support vector machines and evolutionary clustering ($\mathrm{ECA}^*$) to compress large $D$-matrices for $\mathrm{AO}^*$ and rollout trees. Wang et al. \cite{wang2025ress} mapped multi-objective diagnostic tree design over multi-signal flow graphs into a designated-region mapping problem (\texttt{DRMP}), optimizing time, cost, and static path reliability. Yet classical multimode rollout \cite{tu2003,ruan2004} and offline tree methods \cite{wang2022ress,wang2025ress} do not jointly price online timing abstention (\texttt{INCONCLUSIVE} retries) and probe-induced session loss (\texttt{ERROR} $\to$ \texttt{UNKNOWN} recovery).
+
+\subsection{Timed conformance testing, delayed monitoring, and active aerospace diagnosis}
+Timed automata provide clock-guard semantics \cite{alur1994} for real-time conformance testing \cite{tretmans2008,krichen2009} and robust model checking under clock perturbations \cite{bouyer2011}. When communication channels introduce unknown latency, jitter, or reordering, online monitors face observation uncertainty \cite{taleb2023}. K{\"o}hl and Hermanns \cite{kohl2023} constructed a sound passive diagnoser over compatible timed runs under bounded latency, drift, and reordering without selecting probes. Conversely, active diagnosis synthesizes plans that steer discrete-event or time-interval systems into diagnosable regions \cite{sampath1998,miao2025}, leaving cost-aware online probe selection unaddressed. Closest to our observation gate, Fr{\"a}nzle et al. \cite{franzle2026} derived exact three-valued verdicts $\{\top, \perp, ?\}$ under parametric communication delays and jitter, but executed fixed stimulus traces rather than pricing adaptive test choices.
+
+In aerospace systems, Chanthery et al. \cite{chanthery2019} compiled offline $\mathrm{AO}^*$ diagnostic plans into SpaceWire onboard control procedures; delays were inserted manually during code translation, and a transient-fault scenario mislocalized a component due to prototype modeling and observability limits. For airborne software loading, Marques et al. \cite{marques2021} defined requirements traceability across normal, interrupted, and version-conflicting loads without online adaptive fault isolation.
+
+\subsection{Imperfect inspection, tail risk, and risk-based maintenance}
+Our cost formulation also connects to maintenance scheduling under imperfect inspections and tail-risk metrics. Zhang et al. \cite{zhang2024ress} optimized finite-horizon inspections when dynamic environments inflate error rates, flagging state-disrupting inspections as an open challenge. Wang et al. \cite{wang2026ress} co-optimized inspection intervals and spare-part logistics under competing failures and inspection errors. Javid \cite{javid2025ress} cast risk-based inspection as a safety--budget Pareto problem, while Shan et al. \cite{shan2026ress} used $\mathrm{CVaR}_{0.95}$ \cite{rockafellar2000} to bound upper-tail maintenance cost. Table~\ref{tab:related-comparison} contrasts fourteen representative studies against \ur{}.
+
+\input{related_comparison}
+
+\FloatBarrier
+\section{Architecture and belief-state formulation}\label{sec:arch}
+\subsection{Testbed isolation and information boundaries}
+Figure~\ref{fig:arch} shows the process and information boundaries of the benchmark. Under the user-space proxy backend, the diagnostic controller (Process~1), the UDP impairment proxy (Process~2), and the target implementation under test (Process~3) execute as separate operating-system processes over local \texttt{127.0.0.1} UDP sockets. Under the Linux kernel \texttt{tc qdisc netem} cross-check, the controller connects directly to the target over \texttt{lo} with kernel-level impairment and no separate proxy process. Cooldown waiting ($r_{\mathrm{rec}}$) and interval gating ($U$) reside in the controller's UDP adapter. Datagrams carry a compact testbed frame (two-byte header \texttt{A6}, two-byte opcode, UTF-8 JSON payload) rather than full binary ARINC~615A-3 media files, while reusing RFC~1350/615A block-rollover (\texttt{65535}$\to$\texttt{1}) and unknown-transfer-identifier error primitives \cite{arinc615a,rfc1350,rfc2347}.
+
+\figasset{FIG-CL-TAV-01_architecture.pdf}{Process and information boundaries across the controller (including adapter cooldown $r_{\mathrm{rec}}$ and timing gate $U$), the two loopback channel backends (user-space proxy process versus direct Linux kernel \texttt{tc netem} on \texttt{lo}), the ARINC 615A-3--inspired target emulator, and the offline evaluator. Dashed arrows carry post-episode audit logs only. (Editable \texttt{draw.io} XML layout refined with Google Gemini~4 Neon/Hydrogen via Antigravity~2.37.0; verified by the authors.)}{fig:arch}
+
+Table~\ref{tab:infoboundary} specifies online information visibility. Target replies include diagnostic reason strings for post-run inspection, whereas \texttt{RolloutPlanner} receives only the surviving bitmask $H$, current session mode $l$, and frozen development statistics. The offline evaluator scores candidate retention, correct singleton localization ($H_T = \{h^*\}$), and proxy packet/abort counts after the episode terminates.
+
+\begin{table*}[htbp]
+\centering
+\caption{Information visibility across benchmark components.}
+\label{tab:infoboundary}
+\renewcommand{\baselinestretch}{1.05}\footnotesize\selectfont
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Component & Accessible online inputs & Explicitly hidden quantities \\
+\midrule
+Target IUT (Proc.~3) & Incoming UDP frame, local mode $l$, injected fault ID $h^*$ & Planner candidate set $H$, channel delay draws, declared margin $U$ \\
+UDP Adapter (Proc.~1) & Local monotonic clock RTT $y$, reply opcode, \texttt{protocol\_ok}, \texttt{post\_state} & Injected fault ID $h^*$, true one-way channel delays, drop state \\
+Online Selector (Proc.~1) & Candidate mask $H$, mode $l$, prior $\pi$, frozen Dev calibration, ideal $D_t$ & Injected fault ID $h^*$, raw RTT $y$, target \texttt{reason} strings, Held-Out statistics \\
+Offline Evaluator & Injected $h^*$, terminal set $H_T$, elapsed ms, recorded tap log & Zero online feedback to adapter or selector during execution \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Session modes, candidate belief, and four-outcome gating}
+Let $\mathcal{H} = \{h_0, h_1, \dots, h_{M}\}$ denote the finite catalog of mutually exclusive hypotheses, where $h_0$ is nominal compliance and $h_1, \dots, h_M$ are single protocol or timing faults ($M = 24$, $|\mathcal{H}| = 25$). Let $\mathcal{M}_{\mathrm{op}} = \{\texttt{IDLE}, \texttt{INFO}, \texttt{UPL}\}$ denote the three operational loader phases---target discovery (\texttt{FIND}), configuration query (\texttt{INFORMATION}: \texttt{.LCI}, \texttt{.LCL}, \texttt{.LCS}), and upload transfer (\texttt{UPLOAD}: \texttt{.LUI}, \texttt{.LUR}, \texttt{.LUS})---and let $\mathcal{M} = \mathcal{M}_{\mathrm{op}} \cup \{\texttt{UNKNOWN}\}$ include the desynchronized session state. Each probe $t \in \mathcal{T}$ requires an operational mode $k(t) \in \mathcal{M}_{\mathrm{op}}$ and has a known ideal detection set $D_t \subset \mathcal{H}$ obtained deterministically without channel jitter: hypothesis $h$ fails $t$ under ideal conditions if and only if $h \in D_t$. At any decision epoch with surviving set $H \subseteq \mathcal{H}$ ($|H| \ge 1$) and mode $l \in \mathcal{M}$, probe $t$ is \emph{admissible and distinguishing} ($t \in \mathcal{A}(H)$) if $H_+(t) \triangleq H \cap D_t \neq \emptyset$ and $H_-(t) \triangleq H \setminus D_t \neq \emptyset$. Given prior masses $\pi_h > 0$ ($\sum_{h \in \mathcal{H}} \pi_h = 1$), the planner assigns normalized weight
+\begin{equation}
+w_h(H) = \frac{\pi_h}{\sum_{j \in H} \pi_j}, \qquad h \in H. \label{eq:weights}
+\end{equation}
+The planner does not perform Bayesian likelihood updating from the count of inconclusive retries; $w_h(H)$ is the prior restricted to $H$ rather than a POMDP retry-history posterior.
+
+Each invocation of probe $t$ yields a verdict $v \in \{\texttt{PASS},\allowbreak \texttt{FAIL},\allowbreak \texttt{INCONCLUSIVE},\allowbreak \texttt{ERROR}\}$ and updates $(H, l)$ by a four-tier priority rule (Fig.~\ref{fig:state}):
+\begin{enumerate}
+\item \textbf{Socket timeout (no response within $T_{\mathrm{out},t}$):} If $k(t) = \texttt{UPL}$, an unanswered stateful upload exchange leaves target session state uncertain, yielding $v = \texttt{ERROR}$ and $l \gets \texttt{UNKNOWN}$; if $k(t) \in \{\texttt{IDLE}, \texttt{INFO}\}$, a lost stateless/read-only exchange yields $v = \texttt{INCONCLUSIVE}$ with $l = k(t)$ preserved.
+\item \textbf{Target session abort:} If a reply reports explicit session disruption (\texttt{TFTP ERROR} with \texttt{session\_disrupted}), $v = \texttt{ERROR}$ and $l \gets \texttt{UNKNOWN}$.
+\item \textbf{Deterministic content violation:} Otherwise, if the reply payload violates protocol field, status, or block-counter rules (\texttt{protocol\_ok = false}), $v = \texttt{FAIL}$ independently of round-trip timing.
+\item \textbf{Interval timing gate (valid content, measured RTT $y \ge 0$):} Given a declared timing margin $U \ge 0$ and probe deadline $d_t > 0$, the compatible true exchange interval is $I(y, U) = [\max(0, y - U),\, y + U]$ and the compliant window is $W_t = [0, d_t]$ \cite{franzle2026}. Containment $I(y, U) \subseteq W_t$ ($y + U \le d_t$) yields \texttt{PASS}; strict disjointness $I(y, U) \cap W_t = \emptyset$ ($y - U > d_t$) yields \texttt{FAIL}; partial overlap $y - U \le d_t < y + U$ (including endpoint contact $y - U = d_t$) yields \texttt{INCONCLUSIVE}. For example, with $d_t = 40$~ms and $U = 16$~ms, $y = 24$~ms gives $I = [8, 40] \subseteq [0, 40]$ (\texttt{PASS}), $y = 56$~ms gives $I = [40, 72]$ (\texttt{INCONCLUSIVE}), and $y = 57$~ms gives $I = [41, 73]$ (\texttt{FAIL}).
+\end{enumerate}
+Decisive verdicts prune candidates via $H \gets H \setminus D_t$ (\texttt{PASS}) or $H \gets H \cap D_t$ (\texttt{FAIL}), whereas \texttt{INCONCLUSIVE} and \texttt{ERROR} leave $H$ unchanged.
+
+\figasset{FIG-CL-TAV-02_state_machine.pdf}{Closed-loop control and observation flow separating probe selection, mode preparation, four-outcome protocol/interval gating (including non-\texttt{UPL} timeouts yielding \texttt{INC}), deterministic candidate pruning, online stopping, ambiguity retries, and mandatory session recovery. (Editable \texttt{draw.io} XML layout refined with Google Gemini~4 Neon/Hydrogen via Antigravity~2.37.0; verified by the authors.)}{fig:state}
+
+\begin{proposition}[Conditional candidate retention]\label{prop:retention}
+Suppose the active target state is a single catalog member $h^* \in \mathcal{H}$ whose ideal pass/fail behavior matches $D_t$ for every $t \in \mathcal{T}$ (nominal delay $\tau^*(h^*, t) \le d_t$ when $h^* \notin D_t$, and either a content violation or $\tau^*(h^*, t) > d_t$ when $h^* \in D_t$). If every valid response observation satisfies $|y - \tau^*(h^*, t)| \le U$, then $h^* \in H_n$ after every invocation $n \ge 0$.
+\end{proposition}
+\begin{proof}
+Initially $h^* \in H_0 = \mathcal{H}$. Assume $h^* \in H_{n-1}$ before invoking $t$. If $v \in \{\texttt{INCONCLUSIVE}, \texttt{ERROR}\}$, $H_n = H_{n-1} \ni h^*$. If a deterministic content violation occurs, ideal consistency gives $h^* \in D_t$, so $v = \texttt{FAIL}$ retains $h^* \in H_{n-1} \cap D_t$. Otherwise content is valid and $|y - \tau^*(h^*, t)| \le U \implies \tau^*(h^*, t) \in I(y, U)$. If $v = \texttt{PASS}$, then $\tau^*(h^*, t) \in I(y, U) \subseteq [0, d_t]$, so $h^* \notin D_t$ and $h^* \in H_{n-1} \setminus D_t = H_n$. If $v = \texttt{FAIL}$ by timing, then $I(y, U) \cap [0, d_t] = \emptyset \implies \tau^*(h^*, t) > d_t$, so $h^* \in D_t$ and $h^* \in H_{n-1} \cap D_t = H_n$. Induction over $n$ completes the proof.
+\end{proof}
+
+Whenever channel delay spikes push $y - \tau^*(h^*, t) > U$ on a non-triggering hypothesis ($h^* \notin D_t$), $I(y, U)$ can fall entirely above $d_t$ and erroneously prune $h^*$. Candidate retention and correct singleton localization must therefore be audited empirically alongside elapsed cost.
+
+\section{Uncertainty- and recovery-aware rollout}\label{sec:method}
+\subsection{Expected cost to resolve a probe under repeat-until-resolve}
+Let $R = [r_{lk}]$ ($l, k \in \mathcal{M}$) be the mode-transition cost matrix, with $r_{kk} = 0$ for $k \in \mathcal{M}_{\mathrm{op}}$. For probe $t \in \mathcal{T}$ with required mode $k = k(t)$ and $u \triangleq \texttt{UNKNOWN}$, $r_{lk}$ is the preparation cost from $l$ to $k$, and $r_{uk}$ is the total recovery-and-re-entry cost from \texttt{UNKNOWN} back to $k$ (abort reset, programmed cooldown $r_{\mathrm{rec}}$, discovery confirmation, and mode preparation). Let $c_t > 0$ be the calibrated nominal invocation cost of $t$, pooled across development trials to curb variance on narrow fault buckets. Define the ideal branch indicator $\beta(h, t) \triangleq \mathbb{I}[h \in D_t] \in \{0, 1\}$. To exclude held-out faults from rate fitting, error and ambiguity probabilities are indexed strictly by $(t, \beta(h, t))$: let $e_{t,\beta(h,t)} \in [0, 1)$ be the single-trial probability of \texttt{ERROR} and $a_{t,\beta(h,t)} \in [0, 1)$ be the conditional probability of \texttt{INCONCLUSIVE} given no error. The single-trial resolution probability is
+\begin{equation}
+s_{t,\beta(h,t)} = \bigl(1 - e_{t,\beta(h,t)}\bigr)\bigl(1 - a_{t,\beta(h,t)}\bigr). \label{eq:sprob}
+\end{equation}
+
+Assumption~\textbf{A-RUR} (\emph{repeat until resolve}) stipulates that once probe $t$ is chosen at $(H, l)$ and mode $k = k(t)$ is entered at cost $r_{lk}$, the controller repeats $t$ across any \texttt{INCONCLUSIVE} or \texttt{ERROR} outcomes---paying $r_{kk} = 0$ after \texttt{INCONCLUSIVE} and $r_{uk}$ after \texttt{ERROR}---with stationary independent trial probabilities and no binding step cap until $t$ resolves. Writing $L_{h,t}$ for the conditional expected post-preparation cost to resolve $t$ under $h$ gives
+\begin{align}
+L_{h,t} &= c_t + e_{t,\beta(h,t)} r_{uk} + \bigl(1 - s_{t,\beta(h,t)}\bigr) L_{h,t}, \label{eq:Lh}\\
+C(H, l, t) &= r_{l,k(t)} + \sum_{h \in H} w_h(H)\, \frac{c_t + e_{t,\beta(h,t)}\, r_{u,k(t)}}{s_{t,\beta(h,t)}}. \label{eq:cost}
+\end{align}
+The partial derivative $\partial C(H, l, t) / \partial r_{u,k(t)} =\allowbreak \sum_{h \in H} w_h(H)\, e_{t,\beta(h,t)} / s_{t,\beta(h,t)}$ shows that timing ambiguity ($a_{t,b} > 0$, shrinking $s_{t,b}$) amplifies the effective penalty of session-disrupting errors even though \texttt{INCONCLUSIVE} itself triggers no recovery. Evaluating $L_{h,t}$ per branch before averaging over $w_h(H)$ avoids pooled-ratio bias whenever branch probabilities differ (in particular, when the numerator $c_t + e_{t,b} r_{u,k(t)}$ is constant across branches, Jensen's inequality implies a pooled denominator strictly underestimates $C(H, l, t)$, whereas branch-varying numerators can bias a pooled ratio in either direction). The implementation divides by $\max(\epsilon, s_{t,b})$ with $\epsilon = 10^{-6}$. In the frozen pooled development calibration, the minimum over all \CalibrationBranches{} probe--branch pairs is $\FrozenMinSFourPlaces$ (probe \texttt{P08}, non-triggering branch), far above this floor.
+
+\subsection{One-step rollout, non-degradation, and post-error switching}
+For any distinguishing probe $t \in \mathcal{A}(H)$, recall the decisive successor sets $H_+(t) = H \cap D_t$ (\texttt{FAIL}) and $H_-(t) = H \setminus D_t$ (\texttt{PASS}). Define conditional branch probabilities
+\begin{equation}
+p_+(H, t) = \sum_{h \in H_+(t)} w_h(H), \qquad p_-(H, t) = \sum_{h \in H_-(t)} w_h(H) = 1 - p_+(H, t), \label{eq:branchp}
+\end{equation}
+and binary Shannon entropy $\mathcal{I}(p_+, p_-) = -p_+ \log_2 p_+ - p_- \log_2 p_-$ (in bits, evaluated at $p_\pm = p_\pm(H, t)$). The resolved-cost greedy base policy $g(H, l)$ (\texttt{CL-TAV-UR-IG}) maximizes $\mathcal{I}\bigl(p_+(H, t), p_-(H, t)\bigr) / C(H, l, t)$, breaking exact ties lexicographically by \texttt{tid}. Let $V^g(H, l)$ be the expected cost-to-go of $g$ from $(H, l)$ to a singleton ($V^g(H, l) = 0$ for $|H| \le 1$). One-step rollout (\ur{}) scores each candidate first probe $t \in \mathcal{A}(H)$ by
+\begin{equation}
+Q^g(H, l, t) = C(H, l, t) + \sum_{b \in \{+,-\}} p_b(H, t)\, V^g\bigl(H_b(t),\, k(t)\bigr), \label{eq:roll}
+\end{equation}
+and selects $\mu(H, l) = \arg\min_t Q^g(H, l, t)$, preferring $g(H, l)$ on exact ties and breaking remaining ties by \texttt{tid} \cite{tu2003}.
+
+\begin{theorem}[Model policy non-degradation]\label{thm:rollout}
+Consider the finite set-based A-RUR planning model with $s_{t,b} > 0$, exact decisive partitions $H_\pm(t)$, and $\mathcal{A}(H) \neq \emptyset$ at every reachable nonsingleton $H \subseteq \mathcal{H}$. Under exact arithmetic comparisons, let $\mu$ minimize Eq.~\eqref{eq:roll} with base-policy tie preference, and let $V^*$ be the exact Bellman optimal cost-to-go over admissible set-based A-RUR policies. Then for every reachable $(H, l) \in 2^{\mathcal{H}} \times \mathcal{M}$,
+\begin{equation}
+V^*(H, l) \le V^\mu(H, l) \le V^g(H, l). \label{eq:improvement}
+\end{equation}
+\end{theorem}
+\begin{proof}
+We proceed by strong induction on $|H|$. For $|H| \le 1$, $V^*(H,l) = V^\mu(H,l) = V^g(H,l) = 0$. Fix $|H| \ge 2$ and assume $V^\mu(H', l') \le V^g(H', l')$ for all reachable $(H', l')$ with $|H'| < |H|$. Because $\mu(H, l) \in \mathcal{A}(H)$, $|H_+(\mu)| < |H|$ and $|H_-(\mu)| < |H|$. Applying the induction hypothesis to both children yields
+\begin{align*}
+V^\mu(H, l) &= C(H, l, \mu) + \sum_{b \in \{+,-\}} p_b(H, \mu)\, V^\mu\bigl(H_b(\mu), k(\mu)\bigr) \\
+&\le C(H, l, \mu) + \sum_{b \in \{+,-\}} p_b(H, \mu)\, V^g\bigl(H_b(\mu), k(\mu)\bigr) \\
+&= Q^g(H, l, \mu) \le Q^g(H, l, g) = V^g(H, l),
+\end{align*}
+since $g(H, l) \in \mathcal{A}(H)$. Finally, $V^*(H, l) \le V^\mu(H, l)$ because $\mu$ belongs to the admissible policy class minimized by $V^*$.
+\end{proof}
+
+Theorem~\ref{thm:rollout} adapts rollout policy improvement \cite{tu2003} to the resolved step-cost model~\eqref{eq:cost}. It guarantees non-degradation in model expectation under exact decisive partitions (bounded-delay retention), matched calibration rates, history-free $D_t$, no binding step cap, and exact arithmetic (the implementation rounds scores to 12 decimal places); it does not imply strict gain on every catalog, nor does it bind empirical realizations under correlated burst losses, finite step caps $N_{\max}$, or calibration mismatch.
+
+To analyze whether locking $t^*$ after \texttt{ERROR} sacrifices efficiency relative to a policy (\texttt{CL-TAV-UR-SWITCH}) that re-evaluates $\mu(H, u)$ upon entering $u = \texttt{UNKNOWN}$, observe that in Eq.~\eqref{eq:roll} only the preparation cost depends on the current mode. Writing $Q^g(H, l, t) = r_{l,k(t)} + F(H, t)$ for $t \in \mathcal{A}(H)$ yields the following switching criterion.
+
+\begin{proposition}[Post-error switch criterion]\label{prop:hub}
+Let $t^* = \mu(H, l_0)$ and suppose an error leaves $H$ unchanged and resets the mode to $u = \texttt{UNKNOWN}$. In exact arithmetic, if the minimum at $(H, u)$ is unique, then $\mu(H, u) \neq t^*$ if and only if there exists $t' \in \mathcal{A}(H) \setminus \{t^*\}$ such that, with $k^* = k(t^*)$ and $k' = k(t')$,
+\begin{equation}
+r_{l_0, k^*} - r_{l_0, k'} \;\le\; F(H, t') - F(H, t^*) \;<\; r_{u, k^*} - r_{u, k'}. \label{eq:switchcond}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Optimality of $t^*$ before the error gives the left inequality for every $t' \in \mathcal{A}(H)$. The right inequality is equivalent to $Q^g(H, u, t') < Q^g(H, u, t^*)$. Thus a witness $t'$ exists precisely when $t^*$ is no longer a minimizer; with a unique post-error minimum, this is equivalent to a switch.
+\end{proof}
+
+The left inequality in Eq.~\eqref{eq:switchcond} holds automatically from $t^*$'s pre-error optimality, so the criterion reduces to the post-error minimizer changing. The selected replacement minimizes $Q^g(H, u, t)$ over \emph{all} admissible probes; on tied minima the implementation (rounding scores to 12 decimal places) prefers the base action and then lexicographic \texttt{tid}. If all admissible probes share one mode, or if $l_0 = \texttt{IDLE}$ and $r_{u,k} = r_{u,\texttt{IDLE}} + r_{\texttt{IDLE},k}$ for every admissible mode $k$, then reset adds a constant to every score and preserves the minimizers. In the frozen calibration, the empirical hub residual $r_{u,k} - r_{u,\texttt{IDLE}} - r_{\texttt{IDLE},k}$ is $\HubGapInfo$~ms for \texttt{INFO} and $\HubGapUpl$~ms for \texttt{UPL}; thus the measured hub costs are only approximately additive, making cold-start post-error switching an empirical property of the calibrated cost margins (sensitive to perturbations, as the minimum cold-start keep margin is only $+\TrajectoryMinKeepMarginMs$~ms) rather than an imposed algebraic identity.
+
+\subsection{Online algorithms and margin-matched development calibration}
+Algorithms~\ref{alg:online} and \ref{alg:select} define the closed-loop controller and memoized rollout selector, and Fig.~\ref{fig:seq} traces one invocation cycle. Importantly, Algorithm~\ref{alg:online} has no access to the ground-truth fault $h^*$: its online stopping status \texttt{SINGLETON\_STOP} indicates only that $|H_{\mathrm{cur}}| = 1$, whereas \emph{correct singleton localization} ($H_T = \{h^*\}$) is scored offline against $h^*$.
+
+\begin{algorithm}[htbp]
+\caption{CL-TAV-UR: closed-loop online fault localization}\label{alg:online}
+\renewcommand{\baselinestretch}{1.04}\footnotesize\selectfont
+\begin{algorithmic}[1]
+\Require Catalog $(\mathcal{H}, \mathcal{T}, \{D_t\})$, prior $\pi$, initial state $(H_0, l_0)$, margin $U$, step cap $N_{\max}$, mode flag $\textsc{Switch}\in\{\texttt{false},\texttt{true}\}$
+\Ensure Terminal set $H_T$, online stop status $\mathrm{st}$, and execution log $L$
+\State $H_{\mathrm{cur}} \gets H_0,\; l \gets l_0,\; n \gets 0,\; t^* \gets \texttt{null},\; L \gets [\,]$
+\While{$|H_{\mathrm{cur}}| > 1$, $n < N_{\max}$, and $\mathcal{A}(H_{\mathrm{cur}}) \neq \emptyset$}
+  \If{$t^* = \texttt{null}$}
+    \State $t^* \gets \Call{RolloutSelect}{H_{\mathrm{cur}}, l}$
+  \EndIf
+  \State If $l = \texttt{UNKNOWN}$, run abort reset, wait cooldown $r_{\mathrm{rec}}$, and attempt \texttt{FIND} confirmation ($l \gets \texttt{IDLE}$).
+  \State If $l \neq k(t^*)$, execute mode-preparation handshakes ($l \gets k(t^*)$).
+  \State Invoke $t^*$ over UDP; increment $n \gets n + 1$; record reply or socket timeout.
+  \If{no reply within $T_{\mathrm{out},t^*}$}
+    \State \textbf{if} $k(t^*) = \texttt{UPL}$ \textbf{then} $v \gets \texttt{ERROR},\; l \gets \texttt{UNKNOWN}$ \textbf{else} $v \gets \texttt{INCONCLUSIVE}$ \textbf{end if}
+  \ElsIf{reply reports \texttt{session\_disrupted}}
+    \State $v \gets \texttt{ERROR},\; l \gets \texttt{UNKNOWN}$
+  \ElsIf{reply violates content rule (\texttt{protocol\_ok = false})}
+    \State $v \gets \texttt{FAIL}$
+  \Else
+    \State Measure RTT $y$; form $I = [\max(0, y - U), y + U]$ against $[0, d_{t^*}]$:
+    \Statex \hspace{\algorithmicindent}\hspace{\algorithmicindent} $I \subseteq [0, d_{t^*}] \Rightarrow v \gets \texttt{PASS}$;\; $I \cap [0, d_{t^*}] = \emptyset \Rightarrow v \gets \texttt{FAIL}$;\; else $v \gets \texttt{INCONCLUSIVE}$.
+  \EndIf
+  \State Append $(n, t^*, v, l)$ to $L$.
+  \If{$v = \texttt{PASS}$}
+    \State $H_{\mathrm{cur}} \gets H_{\mathrm{cur}} \setminus D_{t^*},\; t^* \gets \texttt{null}$
+  \ElsIf{$v = \texttt{FAIL}$}
+    \State $H_{\mathrm{cur}} \gets H_{\mathrm{cur}} \cap D_{t^*},\; t^* \gets \texttt{null}$
+  \ElsIf{$v = \texttt{ERROR}$ \textbf{and} $\textsc{Switch} = \texttt{true}$}
+    \State $t^* \gets \texttt{null}$ \Comment{CL-TAV-UR-SWITCH only; A-RUR keeps $t^*$ locked}
+  \EndIf
+\EndWhile
+\State $\mathrm{st} \gets \texttt{SINGLETON\_STOP}$ if $|H_{\mathrm{cur}}| = 1$, $\texttt{CAP\_UNRESOLVED}$ if $n = N_{\max}$ and $|H_{\mathrm{cur}}| > 1$, else $\texttt{EMPTY\_OR\_INDIST}$
+\State \Return $(H_T, \mathrm{st}, L) = (H_{\mathrm{cur}}, \mathrm{st}, L)$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[htbp]
+\caption{RolloutSelect: conditional resolved step cost and memoized lookahead}\label{alg:select}
+\renewcommand{\baselinestretch}{1.04}\footnotesize\selectfont
+\begin{algorithmic}[1]
+\Require Candidate set $H$, mode $l$, prior $\pi$, calibration $(c_t, R, e_{t,b}, a_{t,b})$, floor $\epsilon = 10^{-6}$, cache $\mathcal{M}$
+\Ensure Selected distinguishing probe $t^*$
+\Function{ExactStepCost}{$H, l, t$}
+  \State Compute $w_h(H) = \pi_h / \sum_{j \in H} \pi_j$ for each $h \in H$; set $k \gets k(t)$
+  \State For each $h \in H$, set $b \gets \mathbb{I}[h \in D_t]$ and $s_{t,b} \gets (1 - e_{t,b})(1 - a_{t,b})$
+  \State \Return $C(H, l, t) = r_{lk} + \sum_{h \in H} w_h(H)\,(c_t + e_{t,b}\, r_{\texttt{UNKNOWN},k}) / \max(\epsilon, s_{t,b})$
+\EndFunction
+\Function{BaseAction}{$H, l$}
+  \For{each probe $t \in \mathcal{A}(H)$}
+    \State $p_+(H,t) \gets \sum_{h \in H_+(t)} w_h(H)$;\; $p_-(H,t) \gets 1 - p_+(H,t)$
+    \State $\eta_t \gets \mathcal{I}\bigl(p_+(H,t), p_-(H,t)\bigr) / \Call{ExactStepCost}{H, l, t}$
+  \EndFor
+  \State \Return $\arg\max_t \eta_t$ (break exact ties lexicographically by \texttt{tid})
+\EndFunction
+\Function{BaseValue}{$H, l$}
+  \If{$|H| \le 1$ \textbf{or} $\mathcal{A}(H) = \emptyset$} \Return $0$ \EndIf
+  \If{$(H, l) \in \mathcal{M}$} \Return $\mathcal{M}[H, l]$ \EndIf
+  \State $g \gets \Call{BaseAction}{H, l}$;\; $c_g \gets \Call{ExactStepCost}{H, l, g}$
+  \State $\mathcal{M}[H, l] \gets c_g + \sum_{b \in \{+,-\}} p_b(H, g)\,\Call{BaseValue}{H_b(g), k(g)}$
+  \State \Return $\mathcal{M}[H, l]$
+\EndFunction
+\Function{RolloutSelect}{$H, l$}
+  \State $g \gets \Call{BaseAction}{H, l}$
+  \For{each distinguishing probe $t \in \mathcal{A}(H)$}
+    \State $Q^g(H, l, t) \gets \Call{ExactStepCost}{H, l, t} + \sum_{b \in \{+,-\}} p_b(H, t)\,\Call{BaseValue}{H_b(t), k(t)}$
+  \EndFor
+  \State \Return $\arg\min_t Q^g(H, l, t)$ (prefer $g$ on ties, then lexicographic \texttt{tid})
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\figasset{FIG-CL-TAV-04_algorithm_sequence.pdf}{Sequence of one online selection cycle: selection, mode preparation, and probe invocation precede the three mutually exclusive outcome branches (\texttt{INCONCLUSIVE} from overlap or local non-\texttt{UPL} timeout, \texttt{ERROR} from target abort or local \texttt{UPL} timeout, and decisive \texttt{PASS}/\texttt{FAIL} from content violation or interval timing), followed by offline audit joining $(H_T, \text{elapsed ms})$ with private $h^*$ upon stopping. (Editable \texttt{draw.io} XML layout refined with Google Gemini~4 Neon/Hydrogen via Antigravity~2.37.0; verified by the authors.)}{fig:seq}
+\FloatBarrier
+
+For the margin sweep, we calibrate at $U = \BaseU\,\kappa_U$~ms on \texttt{P\_DEV\_MID}, running $40$ trials per probe for each of the \DevFaults{} development faults plus $h_0$ ($N_0 + N_1 = 360$ trials/probe). Counting trials $N_b$, errors $E_b$, and inconclusive outcomes $A_b$ by ideal branch $b = \mathbb{I}[h \in D_t]$, empty development buckets borrow the opposite bucket and both fitted rates are capped at $q = 0.995$:
+\begin{equation}
+\begin{aligned}
+ j &=
+ \begin{cases}
+ b, & N_b > 0,\\
+ 1 - b, & N_b = 0,
+ \end{cases} \qquad
+ \hat{e}_{t,b}(U) = \min\!\left(q, \frac{E_j}{N_j}\right),\\
+ \hat{a}_{t,b}(U) &=
+ \begin{cases}
+  \min\!\left(q, A_j / (N_j - E_j)\right), & N_j > E_j,\\
+  q, & N_j = E_j.
+ \end{cases}
+\end{aligned}
+\label{eq:ucal}
+\end{equation}
+At each tested $U$, \CalNominalEmptyBuckets{} narrow probes have no triggering development fault and borrow their non-triggering bucket; $c_t$ is re-estimated as the mean elapsed cost across all $360$ development trials while $R$ stays unchanged. Because both $\hat{e}_{t,b}$ and $\hat{a}_{t,b}$ are capped at $q = 0.995$, the theoretical floor is $(1 - q)^2 = 2.5 \times 10^{-5} > \epsilon = 10^{-6}$, so $\epsilon$ never binds. Over all \CalibrationBranches{} probe--branch pairs, $\min_{t,b} s_{t,b}(U)$ equals $\CalHalfMinSDetail$, $\CalThreeQuartersMinSDetail$, $\CalOneMinSDetail$, and $\CalOneQuarterAboveMinSDetail$ at $\kappa_U = 0.50, 0.75, 1.00, 1.25$, respectively, and reaches $\CalOneHalfAboveMinSDetail$ at $\kappa_U \ge 1.50$ (where the $0.995$ ambiguity cap binds on \CalOneHalfAboveAmbCapN{} branches at $\kappa_U = 1.50$--$2.50$, \CalThreeAmbCapN{} at $3.00$, and \CalThreeHalfAmbCapN{} at $3.50$).
+
+\FloatBarrier
+\section{Experimental setup}\label{sec:setup}
+\subsection{Functional failure catalog, probe suite, and calibration boundaries}
+Table~\ref{tab:catalog} classifies the $24$ single-fault hypotheses across five data-loading functions following IEC~60812:2018 \cite{iec60812} ($16/20$ populated function--mode cells, with $h_0$ as nominal control; \DevFaults{} development faults and \HeldFaults{} held-out faults). The \ProbeCount{} probes comprise $8$ tight composite probes (\texttt{P01}--\texttt{P08}, nominal processing $14$--$20$~ms, deadlines $38$--$44$~ms), $24$ single-obligation conservative checks (\texttt{P09}--\texttt{P32}), and $4$ conservative family splitters (\texttt{P33}--\texttt{P36}, nominal processing $22$--$30$~ms, deadlines $74$--$84$~ms). Ten faults belong to the target's session-disruption set; eight of these can trigger a tight composite probe in \texttt{UPL} mode (activating the $0.30$ abort branch vs.\ $0.22$/$0.10$), whereas \texttt{H08} and \texttt{H09} match only \texttt{INFO}-mode probes.
+
+\input{fmeca_table}
+
+Baseline pooled development calibration ran $40$ trials per $(t, h)$ pair over $\{h_0\} \cup \mathcal{H}_{\mathrm{dev}}$ across \texttt{P\_DEV\_LOW} and \texttt{P\_DEV\_MID}, yielding mean nominal probe cost $\bar{c}_t = \MeanNomProbeMs{}$~ms (tight probes $\TightCostMin$--$\TightCostMax$~ms; conservative probes $\ConservativeCostMin$--$\ConservativeCostMax$~ms), preparation costs $\hat{r}_{\texttt{IDLE},\texttt{INFO}} = \SwIdleInfo{}$~ms and $\hat{r}_{\texttt{IDLE},\texttt{UPL}} = \SwIdleUpl{}$~ms, and recovery-and-re-entry costs $\hat{r}_{u,\texttt{IDLE}} = \SwUnkIdle{}$~ms, $\hat{r}_{u,\texttt{INFO}} = \SwUnkInfo{}$~ms, and $\hat{r}_{u,\texttt{UPL}} = \SwUnkUpl{}$~ms (mean $\bar{r}_{uk} = 295.31$~ms, or $\NomReentryRatio{}\times \bar{c}_t$, including programmed cooldown $r_{\mathrm{rec}} = 160.0$~ms, or $\NomCooldownRatio{}\times \bar{c}_t$). Because pooled calibration mixes \texttt{P\_DEV\_LOW} ($U = 13$~ms, H00 tight-probe ambiguity $\DevLowInc$) and \texttt{P\_DEV\_MID} ($U = 16$~ms, $\DevMidInc$) into a pooled non-triggering tight-probe mean of $\PooledDevInc$, it understates tight-probe ambiguity on \texttt{P\_HELD\_JITTER} ($U = 18$~ms, H00 diagnostic $\HeldJitInc$). Throughout the study we separate three information boundaries: (i) all cost and error/ambiguity rates are fitted solely on $\{h_0\} \cup \mathcal{H}_{\mathrm{dev}}$; (ii) ideal noise-free detection sets $D_t$ are assumed known for all $25$ catalog hypotheses; and (iii) unit regression tests run strictly on $\mathcal{H}_{\mathrm{dev}}$ with seeds disjoint from held-out evaluations.
+
+\subsection{Channel profiles, comparators, statistical design, and tooling}
+Table~\ref{tab:profiles} lists all impairment profiles and Table~\ref{tab:arms} defines the evaluated policies. Physical loopback runs (Track~1 and Exp-R6) executed at time scale $\ProxyScale$ (halving deadlines, $U$, and $r_{\mathrm{rec}}$, plus $+1.5$~ms socket scheduling margin on deadlines and $U$, step cap $N_{\max} = \TrackOneCap$; we report measured wall-clock ms on the $0.5\times$ compressed testbed alongside $2\times$ nominal-scale equivalents). Three loopback suites were evaluated over three representative policies (\texttt{B-FIXED-EARLY}, \rig{}, \ur{}):
+\begin{enumerate}
+\item \textbf{Randomized-block UDP proxy (Exp-R6, primary physical benchmark):} All \LoopbackFaults{} held-out faults $\times \LoopbackRepeats$ blocks ($\LoopbackEpisodes$ runs/policy, $240$ runs total), randomly permuting policy execution order within every (\texttt{repeat}, \texttt{fault}) block to mitigate fixed-order drift.
+\item \textbf{Stage-3 fixed-order UDP proxy:} Two held-out faults per family ($\TestFaults$ faults) $\times \TestReps$ repetitions ($\ProxyN$ runs/policy) in fixed arm order.
+\item \textbf{WSL2 Linux \texttt{\KernelRelease} \texttt{tc netem} kernel cross-check:} Five held-out faults $\times \KernelReps$ repetitions ($\KernelN$ runs/policy) on \texttt{lo} (\texttt{delay 1.5ms 0.75ms loss 2.0\%}, fixed arm order; virtualized WSL2 kernel rather than bare-metal Linux).
+\end{enumerate}
+In the UDP adapter, \texttt{FIND} recovery confirmation performs up to three attempts before resetting local mode to \texttt{IDLE}, and the virtual backend charges transition exchanges and updates mode directly; thus recovery counts measure benchmark recovery invocations and elapsed cost rather than physical target-confirmation success rates.
+
+\begin{table*}[htbp]
+\centering
+\caption{Network impairment configurations across development, held-out virtual, and loopback kernel runs.}
+\label{tab:profiles}
+\renewcommand{\baselinestretch}{1.04}\footnotesize\selectfont\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lrrrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+Profile / Backend & Split & Delay & Jitter & Loss & $U$ (ms) & Additional impairment structure \\
+\midrule
+\texttt{P\_DEV\_LOW} & Dev & $3.0$ & $2.2$ & $1\%$ & $13.0$ & Clamped $\pm 2\sigma$ Gaussian one-way jitter; i.i.d.\ drop. \\
+\texttt{P\_DEV\_MID} & Dev & $5.0$ & $3.6$ & $3\%$ & $16.0$ & Clamped $\pm 2\sigma$ Gaussian jitter; burst entry $0.04$. \\
+\texttt{P\_HELD\_JITTER} & Held & $5.5$ & $4.5$ & $2\%$ & $18.0$ & Higher asymmetric jitter; burst entry $0.03$. \\
+\texttt{P\_HELD\_BURST} & Held & $4.5$ & $3.5$ & $4\%$ & $16.0$ & Gilbert--Elliott Markov burst-drop entry $0.14$. \\
+\texttt{P\_HELD\_HEAVY} & Held & $5.0$ & $4.2$ & $3\%$ & $16.0$ & Adds $0.18$-prob.\ $\mathrm{Uniform}(8,16\text{ ms})$ one-way delay spike (out-of-margin spike stress). \\
+WSL2 \texttt{tc netem} & Held & $1.5^*$ & $0.75^*$ & $2\%$ & $10.5^*$ & Virtualized kernel loopback qdisc at scale $0.5$ ($^*$physical ms on \texttt{lo}). \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Evaluated decision policies and plot labels. Nominal step cost is $\hat{r}_{l,k(t)} + \hat{c}_t$; resolved step cost is Eq.~\eqref{eq:cost}. All policies except \texttt{CL-TAV-UR-SWITCH} lock $t^*$ under A-RUR; ties break by \texttt{tid} (rollout policies prefer their base action first).}
+\label{tab:arms}
+\renewcommand{\baselinestretch}{1.04}\footnotesize\selectfont
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+\toprule
+Policy identifier & Plot label & Selection rule at surviving set $H$ and mode $l$ \\
+\midrule
+\texttt{B-FIXED-EARLY} & Fixed-ES & Static order by $(k(t), \hat{c}_t, \texttt{tid})$, skipping non-distinguishing probes. \\
+\texttt{B-RANDOM} & Random & Uniformly random distinguishing probe (seeded RNG). \\
+\texttt{B-IG} & B-IG & Maximize $\mathcal{I}(p_+, p_-) / (\hat{r}_{l,k(t)} + \hat{c}_t)$ \cite{ruan2004}. \\
+\texttt{B-RIG} & B-RIG & One-step rollout over \texttt{B-IG} using nominal step costs \cite{ruan2004}. \\
+\texttt{CL-TAV-MINIMAX} & Minimax & Minimize $\max(|H_+(t)|, |H_-(t)|)$, breaking ties by nominal cost. \\
+\texttt{CL-TAV-UR-IG} & UR-IG & Maximize $\mathcal{I}(p_+, p_-) / C(H, l, t)$ using resolved cost~\eqref{eq:cost}. \\
+\texttt{CL-TAV-UR} & CL-TAV-UR & One-step rollout~\eqref{eq:roll} over \texttt{CL-TAV-UR-IG} (locked A-RUR). \\
+\texttt{CL-TAV-UR-FROZEN} & UR-Frozen & \texttt{CL-TAV-UR} using unadjusted pooled Dev table during $\kappa_U$/$\kappa_{\mathrm{err}}$ sweeps. \\
+\texttt{CL-TAV-UR-SWITCH} & UR-Switch & Same selector as \texttt{CL-TAV-UR}, unlocking $t^*$ for reselection after \texttt{ERROR}. \\
+\texttt{B-OPTIMAL} & B-Optimal & Exact Bellman dynamic programming over $(H, l)$ on the $\SubsetN$-hypothesis subset. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Track~2 evaluated virtual elapsed cost ($N_{\max} = \TrackTwoCap$, cold start $H_0 = \mathcal{H}, l_0 = \texttt{IDLE}$, uniform $25$-hypothesis prior) across the \HeldFaults{} held-out faults $\times \ProfileCount$ profiles $\times \VirtualReps$ repetitions ($\PooledN$ episodes/policy). Because episodes sharing a fault share signature structure \cite{arcuri2011}, we report $1{,}000$-resample \emph{fault-cluster bootstrap} $95\%$ CIs over the \HeldFaults{} fault clusters (using episode bootstrap CIs when episodes are drawn from unequal prior weights in Exp-R3), Holm--Bonferroni-adjusted two-sided paired Wilcoxon signed-rank tests (normal approximation, discarding exact zero differences) across the \HeldFaults{} fault-mean pairs for two comparison families ($7$ comparator arms vs.\ \ur{} in Track~2, and $2$ comparator arms---\rig{} and \texttt{B-FIXED-EARLY}---vs.\ \ur{} in Exp-R6), exact two-sided binomial sign tests on paired loopback runs, marginal Vargha--Delaney $\hat{A}_{12}$ (ties split $0.5$), empirical $\mathrm{CVaR}_{0.95}$, and full-denominator retention versus correct singleton localization. Quantitative plots (Figs.~\ref{fig:wall}--\ref{fig:sens}) were rendered deterministically from the five SHA-256--sealed JSON ledgers using Python~3.11.5 and Matplotlib~3.8.4 scripts developed with LLM coding assistance (Google Gemini~4 Neon/Hydrogen via Antigravity~2.37.0, with review and verification using Anthropic Claude Haiku~5.5 and OpenAI GPT~6.2 Astra via Codex); architecture and flow schematics (Figs.~\ref{fig:arch}--\ref{fig:seq}) were authored as editable vector XML in \texttt{diagrams.net} / draw.io Desktop.
+
+\section{Results and reliability analysis}\label{sec:results}
+Throughout this section, mean and $\mathrm{CVaR}_{0.95}$ values measure cumulative cost until \emph{online stopping or step-cap truncation} (including any fast episode that prunes $h^*$ early and stops on a wrong singleton, and excluding physical repair time); they must therefore be read jointly with \emph{correct singleton} and \emph{true-fault loss} counts.
+
+\subsection{Physical loopback wall-clock time, isolation, and kernel boundary}
+In the primary randomized-block three-process UDP proxy evaluation across all \LoopbackFaults{} held-out faults (Exp-R6, $\LoopbackEpisodes$ runs/policy, Fig.~\ref{fig:wall}(a,c)), \ur{} reduced mean compressed-testbed wall-clock time from \LoopbackRigWallMeanMs{}~ms (16-fault cluster $95\%$ CI $[\LoopbackRigWallClusterCiLo, \LoopbackRigWallClusterCiHi]$~ms, median \LoopbackRigWallMedianMs{}~ms, $2\times$ nominal equivalent \LoopbackRigScaledMeanMs{}~ms) for \rig{} to \LoopbackUrWallMeanMs{}~ms (cluster $95\%$ CI $[\LoopbackUrWallClusterCiLo, \LoopbackUrWallClusterCiHi]$~ms, median \LoopbackUrWallMedianMs{}~ms, nominal equivalent \LoopbackUrScaledMeanMs{}~ms)---a \LoopbackVsRigGain\% reduction with non-overlapping cluster CIs. The paired fault-cluster saving was \LoopbackVsRigSavingMs{}~ms ($95\%$ CI $[\LoopbackVsRigSavingCiLo, \LoopbackVsRigSavingCiHi]$~ms, faster on $\LoopbackVsRigFaultWins/\LoopbackFaults$ faults and slower on $5/\LoopbackFaults$ faults, Holm-adjusted Wilcoxon $p = \LoopbackVsRigHolmP$; auxiliary paired episode wins $\LoopbackVsRigPairedWins/\LoopbackEpisodes$, exact sign-test $p = \LoopbackVsRigSignP$). Relative to \texttt{B-FIXED-EARLY} (\LoopbackFixedWallMeanMs{}~ms, cluster CI $[\LoopbackFixedWallClusterCiLo, \LoopbackFixedWallClusterCiHi]$~ms), \ur{} reduced mean time by \LoopbackVsFixedGain\% (faster on $\LoopbackVsFixedFaultWins/\LoopbackFaults$ faults, Holm $p = \LoopbackVsFixedHolmP$; paired episode wins $\LoopbackVsFixedPairedWins/\LoopbackEpisodes$, sign-test $p = \LoopbackVsFixedSignP$). Mean recovery calls dropped from \LoopbackFixedMeanRecovers{} (\texttt{B-FIXED-EARLY}) and \LoopbackRigMeanRecovers{} (\rig{}) to \LoopbackUrMeanRecovers{} (\ur{}), and wire packets fell from \LoopbackRigMeanPackets{} to \LoopbackUrMeanPackets{}. Crucially, full-denominator completion shows why online stopping and offline correctness must be separated: \ur{} achieved \LoopbackUrIsolated/\LoopbackEpisodes{} correct singletons ($0$ cap-unresolved, $0$ misdiagnosed), whereas \texttt{B-FIXED-EARLY} achieved \LoopbackFixedIsolated/\LoopbackEpisodes{} ($\LoopbackFixedCapUnresolved$ cap-unresolved) and \rig{} achieved \LoopbackRigIsolated/\LoopbackEpisodes{} correct singletons out of \LoopbackRigSingletonStops{} inferred online singleton stops (\LoopbackEpisodes{} minus \LoopbackRigCapUnresolved{} cap-unresolved runs; \LoopbackRigMisdiagnosed{} wrong singleton stop). Across the three randomized block slots (means \LoopbackSlotFirstMeanMs{}, \LoopbackSlotSecondMeanMs{}, and \LoopbackSlotThirdMeanMs{}~ms), realized slot counts were \LoopbackUrInSlotFirst/\LoopbackUrInSlotSecond/\LoopbackUrInSlotThird{} for \ur{}, \LoopbackRigInSlotFirst/\LoopbackRigInSlotSecond/\LoopbackRigInSlotThird{} for \rig{}, and \LoopbackFixedInSlotFirst/\LoopbackFixedInSlotSecond/\LoopbackFixedInSlotThird{} for \texttt{B-FIXED-EARLY}, reflecting block-level randomization rather than strictly balanced slot allocation.
+
+The smaller Stage-3 fixed-order proxy suite ($\ProxyN$ runs across $\TestFaults$ faults) showed the same pattern---\ur{} \ProxyUrMs{}~ms (nominal equiv.\ \ProxyUrScaledMeanMs{}~ms, CI $[\ProxyUrCiLo, \ProxyUrCiHi]$~ms, \ProxyUrIso/\ProxyN{} correct singletons) versus \rig{} \ProxyRigMs{}~ms (CI $[\ProxyRigCiLo, \ProxyRigCiHi]$~ms, \ProxyRigIso/\ProxyN{}) and \texttt{B-FIXED-EARLY} \ProxyFixedMs{}~ms (\ProxyFixedIso/\ProxyN{})---though with only $\ProxyN$ runs its paired wins ($\ProxyWins/\ProxyN$, sign-test $p = \ProxySignP$) and single-arm CIs were underpowered compared with Exp-R6.
+
+\figasset{FIG-RESS-03_track1_wallclock_netem.pdf}{Physical loopback wall-clock comparisons (compressed $0.5\times$ time scale) with fault-cluster $95\%$ CIs, medians (diamonds), and offline correct-singleton ratios ($(k/n)$): (a) randomized-block three-process UDP proxy across all \LoopbackFaults{} held-out faults ($\LoopbackEpisodes$ runs/policy); (b) milder Linux \texttt{tc netem} loopback cross-check ($\KernelN$ runs/policy); (c) mean recovery calls per run.}{fig:wall}
+
+The WSL2 \texttt{tc netem} loopback cross-check ($\KernelN$ runs/policy across $\KernelFaults$ faults, all $\NetemUrIso/\KernelN$ correct singletons, Fig.~\ref{fig:wall}(b,c)) showed no detectable wall-clock difference at $n = \KernelN$. Although mean recovery calls fell from \NetemFixedRec{} (\texttt{B-FIXED-EARLY}) and \NetemRigRec{} (\rig{}) to \NetemUrRec{} (\ur{}), mean wall-clock times for \rig{} (\NetemRigMs{}~ms, nominal equiv.\ \NetemRigScaledMeanMs{}~ms) and \ur{} (\NetemUrMs{}~ms, \NetemUrScaledMeanMs{}~ms) differed by only \KernelGain\% ($\NetemWins/\KernelN$ paired runs faster, sign-test $p = \NetemSignP$), and the \ur{} median rose from \NetemRigMed{} to \NetemUrMed{}~ms. Under this $0.5\times$ scaled configuration ($U = 10.5$~ms against $20.5$~ms tight deadlines), the structural $U/d_t$ ratio kept \texttt{INCONCLUSIVE} retries frequent across all arms---\NetemUrIncPct\% of steps for \ur{} ($\NetemUrTotalInc/\NetemUrTotalSteps$), \NetemRigIncPct\% for \rig{} ($\NetemRigTotalInc/\NetemRigTotalSteps$), and \NetemFixedIncPct\% for \texttt{B-FIXED-EARLY} ($\NetemFixedTotalInc/\NetemFixedTotalSteps$)---while mild symmetric jitter kept upload timeouts and session aborts infrequent. Consequently, reducing recoveries alone did not yield a detectable speedup over conservative probes' longer base duration at $n = \KernelN$ under fixed arm ordering.
+
+\subsection{Held-out virtual cost, sequential and component attribution, and Bellman gap}
+Table~\ref{tab:held} reports full-denominator pooled virtual results across $\PooledN$ held-out episodes, and Fig.~\ref{fig:tail}(a) shows per-profile means, $16$-fault cluster $95\%$ CIs, and $\mathrm{CVaR}_{0.95}$. Across the pooled suite, \ur{} lowered mean cost by \MeanGain\% relative to \rig{} (\MeanUr{} vs.\ \MeanRig{}~ms; paired fault-cluster saving \SaveRigMean{}~ms, $95\%$ CI $[\SaveRigLo, \SaveRigHi]$~ms; strictly faster on \FaultWinsRig/\HeldFaults{} fault clusters with \FaultTiesRig{} exact ties and $0$ reversals, Holm-adjusted Wilcoxon $p = \FaultWilcoxRigP$, marginal $\hat{A}_{12} = \EpAOneTwoRig$) and cut $\mathrm{CVaR}_{0.95}$ by \TailGain\% (\TailUr{} vs.\ \TailRig{}~ms). Every episode terminated before the $\TrackTwoCap$-step cap ($0$ cap-unresolved runs), so correct singletons (\IsoUr/\PooledN{} for \ur{} vs.\ \IsoRig/\PooledN{} for \rig{}) complemented candidate losses. Stratifying by profile highlights two boundaries: (i) all \WrongUr{} losses for \ur{} (and \WrongRig{} for \rig{}) occurred on the out-of-margin spike profile \texttt{P\_HELD\_HEAVY} ($\WrongJitUr/640$ on \texttt{P\_HELD\_JITTER} and $\WrongBurstUr/640$ on \texttt{P\_HELD\_BURST}, consistent with Proposition~\ref{prop:retention}); and (ii) while \ur{} improved over greedy \texttt{CL-TAV-UR-IG} on \texttt{P\_HELD\_JITTER} (\JitMeanUr{} vs.\ \JitMeanGreedy{}~ms), its mean on Markov-correlated \texttt{P\_HELD\_BURST} (\BurstMeanUr{}~ms) slightly trailed \texttt{CL-TAV-UR-IG} (\BurstMeanGreedy{}~ms), yielding a modest pooled $\hat{A}_{12} = \EpAOneTwoGreedy$ alongside its \GreedyGain\% mean and \GreedyTailGain\% $\mathrm{CVaR}_{0.95}$ gains.
+
+\begin{table*}[htbp]
+\centering
+\caption{Pooled held-out virtual performance ($\PooledN$ episodes across \HeldFaults{} held-out faults $\times \ProfileCount$ profiles; cluster $95\%$ CIs resample the \HeldFaults{} fault clusters). Mean and $\mathrm{CVaR}_{0.95}$ measure cost to online stopping ($0$ cap-unresolved runs). Bold marks the primary proposed policy; all candidate losses occurred on \texttt{P\_HELD\_HEAVY} ($0/1280$ on \texttt{P\_HELD\_JITTER} and \texttt{P\_HELD\_BURST}).}
+\label{tab:held}
+\renewcommand{\baselinestretch}{1.05}\footnotesize\selectfont\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & Mean (ms) & Cluster $95\%$ CI & $\mathrm{CVaR}_{0.95}$ & Correct singleton & Lost \\
+\midrule
+B-FIXED-EARLY      & \MeanFixed   & $[\CiLoFixed, \CiHiFixed]$     & \TailFixed   & \IsoFixed/\PooledN   & \WrongFixed \\
+B-RANDOM           & \MeanRand    & $[\CiLoRand, \CiHiRand]$       & \TailRand    & \IsoRand/\PooledN    & \WrongRand \\
+B-IG               & \MeanIg      & $[\CiLoIg, \CiHiIg]$           & \TailIg      & \IsoIg/\PooledN      & \WrongIg \\
+B-RIG              & \MeanRig     & $[\CiLoRig, \CiHiRig]$         & \TailRig     & \IsoRig/\PooledN     & \WrongRig \\
+CL-TAV-MINIMAX     & \MeanMinimax & $[\CiLoMinimax, \CiHiMinimax]$ & \TailMinimax & \IsoMinimax/\PooledN & \WrongMinimax \\
+\midrule
+CL-TAV-UR-IG       & \MeanGreedy  & $[\CiLoGreedy, \CiHiGreedy]$   & \TailGreedy  & \IsoGreedy/\PooledN  & \WrongGreedy \\
+\textbf{CL-TAV-UR} & \textbf{\MeanUr} & $\mathbf{[\CiLoUr, \CiHiUr]}$ & \textbf{\TailUr} & \textbf{\IsoUr/\PooledN} & \textbf{\WrongUr} \\
+CL-TAV-UR-SWITCH   & \MeanSwitch  & $[\CiLoSwitch, \CiHiSwitch]$   & \TailSwitch  & \IsoSwitch/\PooledN  & \WrongSwitch \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+Step-by-step trajectory auditing across all $\PooledN$ pooled episodes explains the factorial structure of Table~\ref{tab:held}. Under nominal costs, \texttt{B-IG} and \rig{} matched on all $\TrajectoryIgRigIdentical/\PooledN$ episodes across $\TrajectoryIgDecisions$ new-probe selections ($\TrajectoryIgRigMismatches$ mismatches): although tight ($\TightCostMin$--$\TightCostMax$~ms) and conservative ($\ConservativeCostMin$--$\ConservativeCostMax$~ms) nominal cost intervals overlap, tight composite probes' higher information gain per nominal millisecond made nominal lookahead choose the same probe at every visited cold-start state. Replacing nominal cost with resolved cost (\texttt{B-IG} $\to$ \texttt{CL-TAV-UR-IG}) delivered the primary $31.06\%$ pooled reduction ($\MeanIg \to \MeanGreedy$~ms), and adding rollout (\texttt{CL-TAV-UR-IG} $\to$ \ur{}) contributed a further \GreedyGain\% reduction under pooled calibration. On \texttt{P\_HELD\_JITTER} ($\JitterFactorN$ episodes, Exp-R4), a sequential three-factor path clarifies an important interaction with calibration matching ($U=18$~ms): \rig{} (\JitterFactorRigMs{}~ms) $\to$ frozen \texttt{CL-TAV-UR-IG} (\JitterFactorGreedyFrozenMs{}~ms, $-\JitterResolvedCostGain\%$) $\to$ frozen \ur{} (\JitterFactorRolloutFrozenMs{}~ms, $-\JitterRolloutIncrementalGain\%$ incremental) $\to$ $U$-matched \ur{} (\JitterFactorRolloutMatchedMs{}~ms, $-\JitterCalibrationIncrementalGain\%$ incremental; $-\JitterFactorTotalGain\%$ overall). Crucially, once Dev calibration is $U$-matched, greedy \texttt{CL-TAV-UR-IG} and rollout \ur{} achieve the exact same mean (\JitterFactorGreedyMatchedMs{} vs.\ \JitterFactorRolloutMatchedMs{}~ms, $0\%$ incremental rollout gain). Together with the pooled-vs.-matched contrast, this is consistent with the post-hoc hypothesis that rollout acts as a buffer under pooled/mismatched calibration, though calibration mismatch was not manipulated directly and rollout slightly trailed greedy under recovery-only pricing and Markov burst losses.
+
+A paired comparator and component study (Exp-R7, \texttt{ress\_\allowbreak component\_\allowbreak ablation.json}) elevates ambiguity-normalized nominal cost ($c_t/s_{t,b}$, \texttt{ABL-AMB-ONLY}) as the strongest existing unreliable-test comparator without session-recovery pricing, and separates $1/s$, $r_{u,k}$, and the pooled-ratio approximation on the exact $\PooledN$-episode Track~2 suite and the $640$-episode $U=18$~ms matched \texttt{P\_HELD\_JITTER} suite:
+\begin{itemize}
+\item \textbf{Combined vs.\ single-term comparators under pooled calibration ($\PooledN$ episodes):} The ambiguity-only comparator \texttt{ABL-AMB-ONLY} ($c_t / s_{t,b}$, $r_{u,k}=0$) reduced mean cost to \AblAmbOnlyMs{}~ms ($-\AblAmbOnlyGain\%$, \AblAmbOnlyLost{} lost). Pricing single-trial recovery alone ($c_t + e_{t,b}r_{u,k}$ with $s_{t,b}=1$) matched greedy \texttt{CL-TAV-UR-IG} identically (\AblRecOnlyIgMs{}~ms, $-\AblRecOnlyIgGain\%$), while under rollout it reached \AblRecOnlyMs{}~ms ($-\AblRecOnlyGain\%$, \AblRecOnlyLost{} lost). At the rollout level, full \ur{} (\MeanUr{}~ms, $-\MeanGain\%$, \WrongUr{} lost) outperformed both single-term comparators descriptively (by $219.48$~ms vs.\ \texttt{ABL-AMB-ONLY} and $68.90$~ms vs.\ recovery-only rollout).
+\item \textbf{Ambiguity comparator leads under $U=18$~ms matched calibration ($640$ \texttt{P\_HELD\_JITTER} episodes):} Once matched calibration exposes high tight-probe ambiguity, recovery-only pricing stayed at \AblJitRecOnlyIgMs{}~ms greedy ($-\AblJitRecOnlyIgGain\%$) and \AblJitRecOnlyMs{}~ms with rollout, whereas full \ur{} (\AblJitUrMs{}~ms, $-\AblJitUrGain\%$) did not improve upon the ambiguity-only comparator \texttt{ABL-AMB-ONLY} (\AblJitAmbOnlyMs{}~ms, $-\AblJitAmbOnlyGain\%$, $9.63$~ms lower)---confirming that ambiguity normalization alone suffices when tight probes are already priced out by matched calibration.
+\item \textbf{Pooled-ratio neutrality and $N=25$ cold-start selection timing:} Replacing Eq.~\eqref{eq:cost} with the pooled ratio $\mathbb{E}[c_t + e_{t,b}r_{u,k}]/\mathbb{E}[s_{t,b}]$ is empirically neutral on this catalog, matching \ur{} on pooled Track~2 (\AblPooledMs{} vs.\ \MeanUr{}~ms) and differing by $0.57$~ms under $U=18$~ms (\AblJitPooledMs{} vs.\ \AblJitUrMs{}~ms). Across all $\PooledN$ cold-start episodes on this $25$-hypothesis catalog ($\max |H| = 25$), amortized elapsed time in probe selection was \AblUrCpuPerEpMs{}~ms per episode (measured via \texttt{time.perf\_counter()} around \texttt{planner.select()}), with the \AblUrMemoStates{}-state value cache shared across episodes rather than cold-started per episode; this count reflects only cold-start trajectories on $N = 25$ and does not extrapolate to larger catalogs, where worst-case state space grows as $3 \times 2^{|\mathcal{H}|}$ and depth-limited or beam-pruned rollout is required.
+\end{itemize}
+Likewise, \ur{} and \texttt{CL-TAV-UR-SWITCH} matched on all $\TrajectoryUrSwitchIdentical/\PooledN$ cold-start episodes across $\TrajectoryUrErrors$ \texttt{ERROR} events ($\TrajectoryUrSwitches$ post-error switches; minimum post-error keep margin at \texttt{UNKNOWN} was $+\TrajectoryMinKeepMarginMs$~ms, and exact hub-additive ablation yielded identical episode costs \HubAblationUrMs{} vs.\ \HubAblationSwitchMs{}~ms).
+
+\begin{table*}[htbp]
+\centering
+\caption{Analytical model expectation (under pooled Dev calibration) versus executed empirical mean cost on \texttt{P\_HELD\_JITTER} across the $\SubsetN$-hypothesis exact-DP subset ($320$ episodes/policy).}
+\label{tab:dpgap}
+\renewcommand{\baselinestretch}{1.05}\footnotesize\selectfont\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Policy & Dev model (ms) & Exec.\ mean (ms) & Exec.\ $\mathrm{CVaR}_{0.95}$ & Exec./Model \\
+\midrule
+CL-TAV-MINIMAX & \SubsetMinimaxAnal & \SubsetMinimax & \SubsetMinimaxTail & $\SubsetMinimaxRatio\times$ \\
+B-FIXED-EARLY  & \SubsetFixedAnal   & \SubsetFixed   & \SubsetFixedTail   & $\SubsetFixedRatio\times$ \\
+B-RIG          & \SubsetRigAnal     & \SubsetRig     & \SubsetRigTail     & $\SubsetRigRatio\times$ \\
+CL-TAV-UR-IG   & \SubsetGreedyAnal  & \SubsetGreedy  & \SubsetGreedyTail  & $\SubsetGreedyRatio\times$ \\
+CL-TAV-UR      & \SubsetUrAnal      & \SubsetUr      & \SubsetUrTail      & $\SubsetUrRatio\times$ \\
+B-OPTIMAL (DP) & \ExactLB           & \SubsetOpt     & \SubsetOptTail     & $\SubsetOptRatio\times$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+On the $\SubsetN$-hypothesis subset (Table~\ref{tab:dpgap} and Fig.~\ref{fig:tail}(b)), exact model evaluation confirms Theorem~\ref{thm:rollout} ($\ExactLB \le \SubsetUrAnal \le \SubsetGreedyAnal$~ms). In executed \texttt{P\_HELD\_JITTER} episodes, \ur{} (\SubsetUr{}~ms) closed $82.1\%$ of the empirical gap between \rig{} (\SubsetRig{}~ms) and \texttt{B-OPTIMAL} (\SubsetOpt{}~ms), remaining $43.5\%$ above \texttt{B-OPTIMAL}. Comparing columns~2 and~3 shows why executed costs exceed Dev-model predictions: pooled Dev calibration understates tight-probe ambiguity on \texttt{P\_HELD\_JITTER}, inflating tight-probe-heavy nominal policies by $\SubsetMinimaxRatio\times$--$\SubsetFixedRatio\times$ versus $\SubsetUrRatio\times$ for \ur{} and $\SubsetOptRatio\times$ for \texttt{B-OPTIMAL}.
+
+\figasset{FIG-RESS-04_heldout_tail_optimality.pdf}{Held-out virtual cost distributions and exact dynamic-programming comparison: (a) mean cost (bars with $16$-fault cluster $95\%$ CIs) and $\mathrm{CVaR}_{0.95}$ (triangles) across five plotted deterministic series (\texttt{B-IG} coincides with \rig{}); (b) executed mean cost on \texttt{P\_HELD\_JITTER} versus Dev-calibrated model values on the $\SubsetN$-hypothesis subset.}{fig:tail}
+
+\subsection{Timing-margin frontier and step-cap truncation boundary}
+Figure~\ref{fig:pareto} sweeps $\kappa_U \in [0.5, 3.5]$ ($U = \BaseU \kappa_U \in [\SweepHalfMarginMs, \SweepThreeHalfMarginMs]$~ms) on the delay-spike profile \texttt{P\_HELD\_HEAVY} ($480$ runs/point). Under margin-matched development calibration~\eqref{eq:ucal}, candidate losses for \ur{} decline monotonically on the tested grid from \SweepHalfMis/480 ($\kappa_U = 0.50$) and \SweepQtrMis/480 ($\kappa_U = 0.75$) to \SweepNomMis/480 observed losses (one-sided $95\%$ rule-of-three binomial upper bound $\approx 0.62\%$ per grid point) at all tested grid points with $\kappa_U \ge 1.00$ (Fig.~\ref{fig:pareto}(a)). Because \texttt{P\_DEV\_MID} calibration contains no \texttt{HEAVY} delay spikes (whose two-way spikes can exceed $U = 16$~ms), zero observed loss across these tested grid points is consistent with tight probes being priced out as high-ambiguity (avoiding tight probes rather than modeling spike tails). By contrast, unadjusted \texttt{CL-TAV-UR-FROZEN} suffers \SweepNomFrozenMis/480 losses at $\kappa_U = 1.00$ and collapses alongside \rig{} to \SweepOneFiveRigIso\% correct singletons (\SweepOneFiveRigMean{}~ms, hitting the $\TrackTwoCap$-step cap) at $\kappa_U = 1.50$ ($U = \SweepOneHalfAboveMarginMs$~ms). Margin-matched \ur{} sustains $100.0\%$ correct singletons ($\SweepOneMatchedIsolated/480$) and $0\%$ candidate loss across all tested grid points in $\kappa_U \in [1.00, 3.00]$ (\SweepNomMean{}~ms at $1.00$, \SweepOneFiveMean{}~ms at $1.50$, \SweepTwoFiveMean{}~ms at $2.50$, and \SweepThreeMean{}~ms at $3.00$; Fig.~\ref{fig:pareto}(b)--(c)). At $\kappa_U = 3.50$ ($U = \SweepThreeHalfMarginMs$~ms), however, \ur{} preserves $0\%$ loss but achieves $\SweepThreeHalfMatchedIsolated/480$ correct singletons (\SweepThreeFiveMean{}~ms, all $480$ episodes hitting the $180$-step cap), whereas \rig{} and \texttt{CL-TAV-UR-FROZEN} still isolate $\SweepThreeFiveRigIsolated/480$ ($\SweepThreeFiveRigIsoPct\%$) while truncating $\SweepThreeFiveRigCapUnresolved/480$. Thus the failure at $\kappa_U = 3.50$ is policy-specific step-cap truncation rather than total catalog indistinguishability, reinforcing that retention and correct singleton localization must be audited jointly.
+
+\figasset{FIG-RESS-05_pareto_uncertainty_window.pdf}{Linear sweep of declared timing-margin multiplier $\kappa_U$ ($U = 16\kappa_U$~ms) on \texttt{P\_HELD\_HEAVY} ($480$ episodes/point): (a) true-fault loss rate, (b) offline correct-singleton rate, and (c) mean cost under the $\TrackTwoCap$-step cap.}{fig:pareto}
+
+\subsection{Unmasked priors, sensitivity sweeps, and mid-session divergence}\label{sec:sens}
+Figure~\ref{fig:sens} consolidates four sensitivity studies on \texttt{P\_HELD\_JITTER}:
+\begin{enumerate}
+\item \textbf{Unmasked $25$-hypothesis prior regimes (Fig.~\ref{fig:sens}(a), $\PriorN$ runs/regime):} Holding honest priors over all $25$ catalog hypotheses without masking development faults, \ur{} lowered mean cost relative to \rig{} by \PriorFullUniformGain\% under uniform priors (\PriorFullUniformUrMs{} vs.\ \PriorFullUniformRigMs{}~ms), \PriorFullHighNormalGain\% under high-normal priors ($p_0 = 0.60$; \PriorFullHighNormalUrMs{} vs.\ \PriorFullHighNormalRigMs{}~ms), \PriorFullSkewMatchedGain\% under matched skewed family weights ($10\times$ span across F1--F5; \PriorFullSkewMatchedUrMs{} vs.\ \PriorFullSkewMatchedRigMs{}~ms), and \PriorFullSkewMismatchedGain\% when true faults followed the skewed distribution while the planner assumed uniform $25$-hypothesis priors (\PriorFullSkewMismatchedUrMs{} vs.\ \PriorFullSkewMismatchedRigMs{}~ms). Masking the eight development faults to $10^{-12}$ (an optimistic $17$-hypothesis support-aligned reference on the same episodes) shifted these four gains only modestly to \UniformSeventeenGain\%, \NormalGain\%, \SkewedGain\%, and \MismatchGain\%.
+\item \textbf{Cooldown scaling and $\pm 30\%$ calibration noise (Fig.~\ref{fig:sens}(b), $400$ runs/point):} Scaling $r_{\mathrm{rec}} = 160\kappa_{\mathrm{rec}}$~ms across $\kappa_{\mathrm{rec}} \in \{0.5, 1.0, 1.5, 2.0\}$ maps mean re-entry ratio $\bar{r}_{uk}/\bar{c}_t$ across $\{\ReentrySmall\times, \NomReentryRatio\times, \ReentryMid\times, \ReentryLarge\times\}$, increasing \ur{}'s gain over \rig{} from \RecGainSmall\% to \RecGainLarge\%. Absolute \ur{} cost dips from $\kappa_{\mathrm{rec}} = 0.5$ (\RecHalfUrMs{}~ms) to $1.0$ (\RecNomUrMs{}~ms) as higher recovery weight offsets pooled Dev underestimation of \texttt{P\_HELD\_JITTER} ambiguity. Across $\NoiseSeeds$ random $\pm 30\%$ calibration-perturbation seeds, the worst seed stayed \WorstGain\% below unperturbed \rig{}.
+\item \textbf{Target session-abort multiplier sweep (Fig.~\ref{fig:sens}(c), $400$ runs/point):} Scaling target-induced abort probabilities by $\kappa_{\mathrm{err}} \in \{0.0, 0.25, 0.5, 1.0, 1.5\}$ under $U=18$~ms matched calibration shows that even at $\kappa_{\mathrm{err}} = 0.0$ (zero target-side aborts, leaving channel timeouts and timing ambiguity), \ur{} reduces mean cost by \ErrZeroGain\% relative to \rig{} (\ErrZeroUrMs{} vs.\ \ErrZeroRigMs{}~ms; unadjusted \texttt{CL-TAV-UR-FROZEN} saves \ErrZeroFrozenGain\% at \ErrZeroFrozenUrMs{}~ms), rising to \ErrHighGain\% at $\kappa_{\mathrm{err}} = 1.5$.
+\item \textbf{Initial-state and mid-session divergence (Fig.~\ref{fig:sens}(d), $\RegimeEpisodes$ runs/regime):} Across $\StateAuditStates$ sampled $(H, l)$ states ($\StateAuditSubsets$ subsets $\times 3$ modes), \texttt{B-IG} and \rig{} select different probes in \StateDivIgRigPct\% of states (\StateIgRigDifferences/\StateAuditStates) and $\mu(H, l) \neq \mu(H, u)$ in \StateDivSwitchPct\% (\StateUrUnknownDifferences/\StateAuditStates). In cold-start runs, \texttt{CL-TAV-UR-SWITCH} executed \ColdSwitchCount{} post-error switches. Triggering mid-session from $l_0 \in \{\texttt{INFO}, \texttt{UPL}\}$ caused \texttt{CL-TAV-UR-SWITCH} to execute \MidSwitchCount{} post-error switches across \MidSwitchCount{} episodes---every single switch pivoting to \texttt{IDLE} probes (\MidSwitchInfoToIdle{} \texttt{INFO}$\to$\texttt{IDLE}, \MidSwitchUplToIdle{} \texttt{UPL}$\to$\texttt{IDLE})---with mean cost \MidSwitchMs{} vs.\ \MidUrMs{}~ms for \ur{} (paired cluster difference \MidUrMinusSwitchMs{}~ms, $95\%$ CI $[\MidUrMinusSwitchCiLo, \MidUrMinusSwitchCiHi]$~ms, $p = \MidUrMinusSwitchWilcoxonP$; meanwhile \rig{} averaged \MidRigMs{} vs.\ \MidIgMs{}~ms for \texttt{B-IG}). On constructive $8$-candidate alarm groups (true fault plus $7$ random distractors), \texttt{CL-TAV-UR-SWITCH} made \AlarmSwitchCount{} switches (\AlarmSwitchInfoToIdle{} \texttt{INFO}$\to$\texttt{IDLE}, \AlarmSwitchUplToIdle{} \texttt{UPL}$\to$\texttt{IDLE}, \AlarmSwitchUplToInfo{} \texttt{UPL}$\to$\texttt{INFO}) at \AlarmSwitchMs{} vs.\ \AlarmUrMs{}~ms for \ur{} (paired difference \AlarmUrMinusSwitchMs{}~ms, CI $[\AlarmUrMinusSwitchCiLo, \AlarmUrMinusSwitchCiHi]$~ms, $p = \AlarmUrMinusSwitchWilcoxonP$), while \rig{} averaged \AlarmRigMs{} vs.\ \AlarmIgMs{}~ms for \texttt{B-IG}. Because paired CIs span zero in both regimes, these mid-session switch savings are descriptive rather than statistically established.
+\end{enumerate}
+
+\figasset{FIG-RESS-06_priors_sensitivity.pdf}{Sensitivity and divergence analyses on \texttt{P\_HELD\_JITTER}: (a) unmasked $25$-hypothesis prior regimes ($\PriorN$ runs each, episode $95\%$ CIs); (b) cooldown multiplier $\kappa_{\mathrm{rec}}$ (with $\bar{r}_{uk}/\bar{c}_t$) and $\pm 30\%$ calibration min--max across $\NoiseSeeds$ seeds; (c) target abort multiplier $\kappa_{\mathrm{err}}$; (d) cold-start, mid-session, and constructive $8$-candidate alarm initial states ($16$-fault cluster $95\%$ CIs).}{fig:sens}
+
+\FloatBarrier
+\section{Discussion, threats to validity, and conclusion}\label{sec:discussion}
+The central finding of this study is that active test selection in stateful protocols should compare the expected cost of obtaining a \emph{decisive diagnostic answer} rather than the nominal cost of sending a probe once. From a maintenance engineering perspective, \ur{} is motivated by \emph{ground-support avionics troubleshooting}---where faster localization and fewer wrong-singleton stops (\WrongUr/\PooledN{} or $0.83\%$ overall, all on \texttt{P\_HELD\_HEAVY} at $16/640 = 2.50\%$ vs.\ $32/640 = 5.00\%$ for \rig{}) could reduce diagnostic MTTR and false LRU removals, although neither physical repair time nor LRU removals were measured here---and is explicitly not an airborne safety-critical function. Our randomized-block UDP loopback experiments show that resolved-cost pricing substantially lowers elapsed time (\LoopbackVsRigGain\%, censored by $\LoopbackRigCapUnresolved/80$ \rig{} step-cap truncations) and eliminates step-cap non-isolation (\LoopbackUrIsolated/\LoopbackEpisodes{} vs.\ \LoopbackRigIsolated/\LoopbackEpisodes{}) under high jitter, whereas the milder WSL2 \texttt{tc netem} cross-check ($\KernelN$ runs) showed no detectable wall-clock difference when aborts are infrequent. Across virtual experiments, the dominant pricing term depends on calibration regime: combined resolved-cost pricing with rollout leads under pooled calibration, whereas ambiguity-only pricing ($1/s$) dominates once $U$-matched calibration exposes high tight-probe ambiguity. Post-hoc comparison suggests one-step rollout may buffer calibration mismatch (at \AblUrCpuPerEpMs{}~ms amortized probe-selection elapsed time per episode with a shared \AblUrMemoStates{}-state value cache on $N=25$; scaling to larger catalogs requires depth-limited or beam-pruned rollout), and joint auditing of candidate retention, correct singleton localization, and $\mathrm{CVaR}_{0.95}$ prevents mistaking early wrong pruning or step-cap truncation for diagnostic success.
+
+Four boundaries constrain external and construct validity:
+\begin{itemize}
+\item \textbf{Emulator scope and recovery semantics:} The target models ARINC~615A-3 session phases and TFTP block/TID rules over compact JSON-framed UDP datagrams with programmed cooldowns; it is not certified airborne hardware. Adapter recovery counts measure invoked recovery procedures and elapsed time rather than verified physical target reset rates.
+\item \textbf{Known single-fault catalog:} Development calibration excludes held-out faults, but noise-free detection sets $D_t$ are assumed known for all $25$ catalog hypotheses; multiple interacting faults and unmodeled fault classes outside $\mathcal{H}$ are excluded.
+\item \textbf{Loopback execution and virtual timing:} Stage-3 proxy ($\ProxyN$ runs) and Linux \texttt{tc netem} ($\KernelN$ runs) suites used modest single-host sample sizes in fixed arm order (arm order was randomized per block in the $\LoopbackEpisodes$-run Exp-R6 proxy suite). Virtual Track~2 timings exclude planner computation time.
+\item \textbf{Stationary planning assumptions:} Theorem~\ref{thm:rollout} assumes stationary i.i.d.\ A-RUR trials; Markov burst losses (\texttt{P\_HELD\_BURST}) can slightly invert the small gap between rollout and its greedy base policy, and Proposition~\ref{prop:hub} characterizes the condition under which post-error switching occurs, while Exp-R5 confirms empirically that switching activates under mid-session starts where sunk session state is lost, even though mean cost differences had overlapping CIs here.
+\end{itemize}
+
+Three practical rules follow for stateful protocol diagnosis under timing uncertainty: (1) calibrate ambiguity and abort rates at the target timing margin $U$ rather than pooling disparate margins; (2) price candidate probes by conditional resolved branch cost~\eqref{eq:cost}, auditing online stopping separately from offline localization accuracy; and (3) choose $U$ jointly against candidate retention, correct singleton rate, and $\mathrm{CVaR}_{0.95}$ tail cost.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Chi Zhang:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization. \textbf{Zeyu Ma:} Validation, Investigation, Resources, Writing -- review \& editing. \textbf{Xinsheng Gao:} Project administration, Supervision, Resources, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Ethical approval}
+Not applicable; this study is a purely computational and local-loopback protocol simulation involving no human or animal subjects.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used large-language-model coding and editing assistants---specifically Google Gemini~4 Neon/Hydrogen (Antigravity~2.37.0), Anthropic Claude Haiku~5.5, and OpenAI GPT~6.2 Astra (Codex)---to assist with Python data-analysis and Matplotlib plotting scripts, editable \texttt{draw.io} XML vector diagram layout for Figs.~\ref{fig:arch}--\ref{fig:seq} (each node, arrow, and label manually verified and adjusted by the authors against Algorithm~\ref{alg:online} and the testbed code), English language copy-editing, and pre-submission consistency auditing. No pixel/raster generative AI image-synthesis tools were used; all quantitative figures (Figs.~\ref{fig:wall}--\ref{fig:sens}) were deterministically rendered from the frozen JSON ledgers using Python~3.11.5 and Matplotlib~3.8.4. After using these tools, the authors reviewed, verified against the experimental ledgers, and edited the content as needed and take full responsibility for the content of the published article.
+
+\section*{Data and code availability}
+The six SHA-256--sealed JSON ledgers (\allowbreak\texttt{dev\_\allowbreak calibration.json}, \texttt{track1\_\allowbreak wallclock\_\allowbreak results.json}, \texttt{track1\_\allowbreak netem\_\allowbreak crosscheck.json}, \texttt{track2\_\allowbreak heldout\_\allowbreak results.json}, \texttt{ress\_\allowbreak extension\_\allowbreak results.json}, and \texttt{ress\_\allowbreak component\_\allowbreak ablation.json}), the IEC~60812 functional FMECA ledger (\texttt{cltav\_\allowbreak functional\_\allowbreak fmeca.json}), the pure-standard-library planner and UDP testbed code, figure generation scripts, and offline integrity checker (\texttt{check\_\allowbreak ress\_\allowbreak package.py}) are version-controlled under release tag \texttt{v1.0-ress-submission}, packaged in the accompanying supplementary reproducibility archive (\texttt{CLTAV-\allowbreak RESS-\allowbreak reproducibility.zip}) for peer review, and assigned the reserved Zenodo DOI \href{https://doi.org/10.5281/zenodo.24769182}{\texttt{10.5281/zenodo.24769182}} (to be publicly activated upon publication).
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

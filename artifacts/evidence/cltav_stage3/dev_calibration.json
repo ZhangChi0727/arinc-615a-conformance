@@ -1,0 +1,460 @@
+{
+  "calibration_faults": [
+    "H00_NORMAL",
+    "H01",
+    "H05",
+    "H10",
+    "H12",
+    "H15",
+    "H17",
+    "H20",
+    "H23"
+  ],
+  "calibration_profiles": [
+    "P_DEV_LOW",
+    "P_DEV_MID"
+  ],
+  "held_out_faults_excluded": [
+    "H02",
+    "H03",
+    "H04",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H11",
+    "H13",
+    "H14",
+    "H16",
+    "H18",
+    "H19",
+    "H21",
+    "H22",
+    "H24"
+  ],
+  "probes": [
+    {
+      "cost_ms": 32.914,
+      "detect_count": 4,
+      "mode": "IDLE",
+      "p_err_fail": 0.025,
+      "p_err_pass": 0.0281,
+      "p_inc_fail": 0.0385,
+      "p_inc_pass": 0.4084,
+      "style": "COMPOSITE_TIGHT",
+      "tid": "P01_FIND_TIGHT_ALL"
+    },
+    {
+      "cost_ms": 28.628,
+      "detect_count": 5,
+      "mode": "INFO_READY",
+      "p_err_fail": 0.2375,
+      "p_err_pass": 0.0422,
+      "p_inc_fail": 0.0656,
+      "p_inc_pass": 0.3752,
+      "style": "COMPOSITE_TIGHT",
+      "tid": "P02_INFO_TIGHT_ALL"
+    },
+    {
+      "cost_ms": 34.232,
+      "detect_count": 5,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.2313,
+      "p_err_pass": 0.1446,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.3528,
+      "style": "COMPOSITE_TIGHT",
+      "tid": "P03_UPL_TIGHT_INIT"
+    },
+    {
+      "cost_ms": 30.814,
+      "detect_count": 5,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.2687,
+      "p_err_pass": 0.1393,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.3506,
+      "style": "COMPOSITE_TIGHT",
+      "tid": "P04_TFTP_TIGHT_STRESS"
+    },
+    {
+      "cost_ms": 33.404,
+      "detect_count": 5,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.2437,
+      "p_err_pass": 0.1464,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.3494,
+      "style": "COMPOSITE_TIGHT",
+      "tid": "P05_UPL_TIGHT_STATUS"
+    },
+    {
+      "cost_ms": 41.946,
+      "detect_count": 15,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.2896,
+      "p_err_pass": 0.125,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.3619,
+      "style": "COMPOSITE_TIGHT",
+      "tid": "P06_UPL_CROSS_FULL"
+    },
+    {
+      "cost_ms": 36.562,
+      "detect_count": 10,
+      "mode": "INFO_READY",
+      "p_err_fail": 0.1708,
+      "p_err_pass": 0.0625,
+      "p_inc_fail": 0.0553,
+      "p_inc_pass": 0.3889,
+      "style": "COMPOSITE_TIGHT",
+      "tid": "P07_INFO_UPL_BRIDGE"
+    },
+    {
+      "cost_ms": 28.463,
+      "detect_count": 8,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.2812,
+      "p_err_pass": 0.1393,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.3568,
+      "style": "COMPOSITE_TIGHT",
+      "tid": "P08_UPL_ABORT_STRESS"
+    },
+    {
+      "cost_ms": 44.151,
+      "detect_count": 1,
+      "mode": "IDLE",
+      "p_err_fail": 0.0,
+      "p_err_pass": 0.0,
+      "p_inc_fail": 0.0125,
+      "p_inc_pass": 0.0359,
+      "style": "CONSERVATIVE",
+      "tid": "P09_FIND_SAFE_TIMING"
+    },
+    {
+      "cost_ms": 36.594,
+      "detect_count": 1,
+      "mode": "IDLE",
+      "p_err_fail": 0.0,
+      "p_err_pass": 0.0,
+      "p_inc_fail": 0.0403,
+      "p_inc_pass": 0.0403,
+      "style": "CONSERVATIVE",
+      "tid": "P10_FIND_SAFE_HEADER"
+    },
+    {
+      "cost_ms": 38.965,
+      "detect_count": 1,
+      "mode": "IDLE",
+      "p_err_fail": 0.0,
+      "p_err_pass": 0.0,
+      "p_inc_fail": 0.0361,
+      "p_inc_pass": 0.0361,
+      "style": "CONSERVATIVE",
+      "tid": "P11_FIND_SAFE_FIRSTPKT"
+    },
+    {
+      "cost_ms": 39.808,
+      "detect_count": 1,
+      "mode": "IDLE",
+      "p_err_fail": 0.0,
+      "p_err_pass": 0.0,
+      "p_inc_fail": 0.0597,
+      "p_inc_pass": 0.0597,
+      "style": "CONSERVATIVE",
+      "tid": "P12_FIND_SAFE_TARGETID"
+    },
+    {
+      "cost_ms": 38.393,
+      "detect_count": 1,
+      "mode": "INFO_READY",
+      "p_err_fail": 0.0,
+      "p_err_pass": 0.0,
+      "p_inc_fail": 0.0375,
+      "p_inc_pass": 0.0391,
+      "style": "CONSERVATIVE",
+      "tid": "P13_INFO_SAFE_LCI_CODE"
+    },
+    {
+      "cost_ms": 40.336,
+      "detect_count": 1,
+      "mode": "INFO_READY",
+      "p_err_fail": 0.0,
+      "p_err_pass": 0.0,
+      "p_inc_fail": 0.0514,
+      "p_inc_pass": 0.0514,
+      "style": "CONSERVATIVE",
+      "tid": "P14_INFO_SAFE_LCI_TIME"
+    },
+    {
+      "cost_ms": 40.135,
+      "detect_count": 1,
+      "mode": "INFO_READY",
+      "p_err_fail": 0.0,
+      "p_err_pass": 0.0,
+      "p_inc_fail": 0.0389,
+      "p_inc_pass": 0.0389,
+      "style": "CONSERVATIVE",
+      "tid": "P15_INFO_SAFE_LCL_CHK"
+    },
+    {
+      "cost_ms": 40.996,
+      "detect_count": 1,
+      "mode": "INFO_READY",
+      "p_err_fail": 0.0,
+      "p_err_pass": 0.0,
+      "p_inc_fail": 0.0486,
+      "p_inc_pass": 0.0486,
+      "style": "CONSERVATIVE",
+      "tid": "P16_INFO_SAFE_LCS_RDY"
+    },
+    {
+      "cost_ms": 40.497,
+      "detect_count": 1,
+      "mode": "INFO_READY",
+      "p_err_fail": 0.0,
+      "p_err_pass": 0.0,
+      "p_inc_fail": 0.0514,
+      "p_inc_pass": 0.0514,
+      "style": "CONSERVATIVE",
+      "tid": "P17_INFO_SAFE_ERRCODE"
+    },
+    {
+      "cost_ms": 48.435,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.0375,
+      "p_err_pass": 0.0375,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P18_UPL_SAFE_LUI_TIME"
+    },
+    {
+      "cost_ms": 44.633,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.0722,
+      "p_err_pass": 0.0722,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P19_UPL_SAFE_LUI_FLAG"
+    },
+    {
+      "cost_ms": 45.991,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.0625,
+      "p_err_pass": 0.0672,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P20_UPL_SAFE_LUR_PARSE"
+    },
+    {
+      "cost_ms": 41.437,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.0444,
+      "p_err_pass": 0.0444,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P21_UPL_SAFE_LUS0001"
+    },
+    {
+      "cost_ms": 45.545,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.0583,
+      "p_err_pass": 0.0583,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P22_UPL_SAFE_LUI_REENTRY"
+    },
+    {
+      "cost_ms": 44.698,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.075,
+      "p_err_pass": 0.0641,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P23_TFTP_SAFE_BLKSIZE"
+    },
+    {
+      "cost_ms": 45.064,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.0611,
+      "p_err_pass": 0.0611,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P24_TFTP_SAFE_TIMEOUT"
+    },
+    {
+      "cost_ms": 43.831,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.0375,
+      "p_err_pass": 0.0484,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P25_TFTP_SAFE_ROLLOVER"
+    },
+    {
+      "cost_ms": 40.865,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.0417,
+      "p_err_pass": 0.0417,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P26_TFTP_SAFE_TID"
+    },
+    {
+      "cost_ms": 41.221,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.0375,
+      "p_err_pass": 0.0375,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P27_TFTP_SAFE_DUPDATA"
+    },
+    {
+      "cost_ms": 48.047,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.025,
+      "p_err_pass": 0.0344,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P28_UPL_SAFE_LUS_JITTER"
+    },
+    {
+      "cost_ms": 41.02,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.0403,
+      "p_err_pass": 0.0403,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P29_UPL_SAFE_LUS_PROG"
+    },
+    {
+      "cost_ms": 43.704,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.0597,
+      "p_err_pass": 0.0597,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P30_UPL_SAFE_LUS_END"
+    },
+    {
+      "cost_ms": 43.623,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.1,
+      "p_err_pass": 0.0469,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P31_UPL_SAFE_ABORT_REL"
+    },
+    {
+      "cost_ms": 41.782,
+      "detect_count": 1,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.0417,
+      "p_err_pass": 0.0417,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P32_UPL_SAFE_CONTEXT"
+    },
+    {
+      "cost_ms": 42.179,
+      "detect_count": 5,
+      "mode": "INFO_READY",
+      "p_err_fail": 0.0,
+      "p_err_pass": 0.0,
+      "p_inc_fail": 0.0375,
+      "p_inc_pass": 0.0375,
+      "style": "CONSERVATIVE",
+      "tid": "P33_INFO_SAFE_FAMILY"
+    },
+    {
+      "cost_ms": 51.401,
+      "detect_count": 5,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.025,
+      "p_err_pass": 0.0321,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P34_UPL_SAFE_INIT_FAM"
+    },
+    {
+      "cost_ms": 46.94,
+      "detect_count": 5,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.0563,
+      "p_err_pass": 0.0554,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P35_TFTP_SAFE_FAMILY"
+    },
+    {
+      "cost_ms": 54.4,
+      "detect_count": 5,
+      "mode": "UPLOAD_ACTIVE",
+      "p_err_fail": 0.0938,
+      "p_err_pass": 0.0482,
+      "p_inc_fail": 0.0,
+      "p_inc_pass": 0.0,
+      "style": "CONSERVATIVE",
+      "tid": "P36_STATUS_SAFE_FAMILY"
+    }
+  ],
+  "sha256_body": "28a862315f12915476100ee4f87c21af6261332f3bda0b453ae91a07b1270d25",
+  "switch_cost_ms": [
+    [
+      0.0,
+      42.504,
+      111.888,
+      0.0
+    ],
+    [
+      26.061,
+      0.0,
+      46.984,
+      0.0
+    ],
+    [
+      42.2,
+      84.561,
+      0.0,
+      0.0
+    ],
+    [
+      250.516,
+      282.904,
+      352.504,
+      0.0
+    ]
+  ]
+}

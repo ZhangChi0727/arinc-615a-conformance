@@ -1,0 +1,34 @@
+% Stage 3: replace the existing tab:catalog float; include this file once.
+% Projection of configs/research/cltav_functional_fmeca.json (one primary archetype per fault).
+\begin{table*}[htbp]
+\centering
+\caption{Functional failure modes in the data-loading benchmark, grouped by phase and primary failure mode following IEC~60812:2018~\cite{iec60812}. Cells list hypothesis numbers (01 denotes H01); bold denotes development faults.}
+\label{tab:catalog}
+\renewcommand{\baselinestretch}{1.04}\footnotesize\selectfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}l*{4}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Function & Omission & Timing overrun & Semantic error & Lockup or abort \\
+\midrule
+F1 Discovery   & 03 & \textbf{01} & 02, 04 & --- \\
+F2 Information & --- & 06 & \textbf{05}, 07, 09$^{*}$ & 08$^{*}$ \\
+F3 Upload init. & 13$^{*}$ & \textbf{10} & 11 & \textbf{12}$^{*}$, 14$^{*}$ \\
+F4 Transfer    & 18$^{*}$, 19$^{*}$ & --- & \textbf{15}, 16, \textbf{17} & --- \\
+F5 Status/abort & 22$^{*}$ & \textbf{20} & 21 & \textbf{23}$^{*}$, 24$^{*}$ \\
+\midrule
+Faults & 5 & 4 & 10 & 5 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\raggedright
+H00 is the nominal calibration control, outside the 24 faults (8 development,
+16 held out). Dashes mark unrepresented combinations. On an ideal matching
+probe, the four timing faults change latency; the other 20 return a content
+violation. In particular, an omission label does not itself drop a datagram.
+\par\smallskip
+$^{*}$Session-disruption set in the target code. Eight marked faults can
+activate the elevated abort branch of a tight upload probe; H08 and H09
+have no matching probe in upload mode. Benchmark severity is high for
+those eight, low for H00 and H02--H04, and moderate otherwise.
+\end{minipage}
+\end{table*}

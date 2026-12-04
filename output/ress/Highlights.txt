@@ -1,0 +1,5 @@
+Prices resolved diagnostic answers under timing ambiguity and session recovery.
+Conditional step-cost rollout is no worse than its base policy in the model.
+Cuts randomized loopback time 50.7% with 80/80 isolation; mild netem stays flat.
+Cuts virtual mean cost 37.3% and CVaR0.95 40.7% across 16 held-out faults.
+No candidate loss observed at tested spike-grid points (margin >= 1x).

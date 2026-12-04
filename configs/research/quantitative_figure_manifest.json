@@ -1,0 +1,142 @@
+{
+  "evidence_digest_definition": "sha256_body: SHA-256 of UTF-8 json.dumps(body_without_sha256_body, indent=2, sort_keys=True)",
+  "evidence_digests": {
+    "dev_calibration.json": "28a862315f12915476100ee4f87c21af6261332f3bda0b453ae91a07b1270d25",
+    "ress_component_ablation.json": "5e5a9ba00644a6ca16366ce23af1a9ec87b86febf9abe107ed51d9ded8e65ba9",
+    "ress_extension_results.json": "9e96393c8ee7431d7938578061cfb04d7f253c65745e7d02f387a66b9764d138",
+    "track1_netem_crosscheck.json": "01fba1f6e74d141b0e6e619bc30450aeeae6a7b58e5901af5fffe7e6940cd777",
+    "track1_wallclock_results.json": "009984d2bfd8597f8ff905fb5f6b052b43b5705938c7d7dfecac7ac649c49a04",
+    "track2_heldout_results.json": "f61b735b744644d44ca83dcc926df5c2fe3f5b56308672b0107d9e90588e6e40"
+  },
+  "figures": [
+    {
+      "asset_sha256": {
+        "drawio": "da99c560df92711335b28063f5cba7f48bf7f07871bd2ed3972a894fd0c81172",
+        "pdf": "4a0917de189ce2ffa2fd2b3d9b040dcfb32670988a72a23a75a5a571bdad8cbf",
+        "svg": "cad50a46360071baf6f37b30fd5d7a71a30999c8eac2ccaf07cd5217e9fdf826"
+      },
+      "figure_id": "FIG-CL-TAV-01",
+      "generator": "draw.io Desktop CLI --crop --border 4",
+      "manuscript_figure": 1,
+      "paths": {
+        "drawio": "artifacts/publications/cltav/FIG-CL-TAV-01_architecture.drawio",
+        "pdf": "artifacts/publications/cltav/FIG-CL-TAV-01_architecture.pdf",
+        "svg": "artifacts/publications/cltav/FIG-CL-TAV-01_architecture.svg"
+      },
+      "status": "CANDIDATE",
+      "title": "Isolated UDP experiment architecture"
+    },
+    {
+      "asset_sha256": {
+        "drawio": "39eb7b319792e6ec58bc7a5620498405967f5b7408d875f7763931ba223cf9bd",
+        "pdf": "3fff06fd9a7df4b9997c5a46276c04f735c7a5685c0218029f77aec4866c8fdc",
+        "svg": "cc27ddc08537bd556d3a964339d22d0060c8543490ff9a2d040d7e038e38787c"
+      },
+      "figure_id": "FIG-CL-TAV-02",
+      "generator": "draw.io Desktop CLI --crop --border 4",
+      "manuscript_figure": 2,
+      "paths": {
+        "drawio": "artifacts/publications/cltav/FIG-CL-TAV-02_state_machine.drawio",
+        "pdf": "artifacts/publications/cltav/FIG-CL-TAV-02_state_machine.pdf",
+        "svg": "artifacts/publications/cltav/FIG-CL-TAV-02_state_machine.svg"
+      },
+      "status": "CANDIDATE",
+      "title": "Timing and recovery control flow"
+    },
+    {
+      "asset_sha256": {
+        "drawio": "e95af31f8047814a7bea021b55f32eea4967eacf993911cb350cca0e54ca4817",
+        "pdf": "1d2150f396fb2dd92ce498aa99c438240e7cc968ab997623567e0af7bf5ccfe9",
+        "svg": "54852c36a36c58cb34b99e8237370fb5179ed4c7caf8b6180f11e564d2b5cdb3"
+      },
+      "figure_id": "FIG-CL-TAV-04",
+      "generator": "draw.io Desktop CLI --crop --border 4",
+      "manuscript_figure": 3,
+      "paths": {
+        "drawio": "artifacts/publications/cltav/FIG-CL-TAV-04_algorithm_sequence.drawio",
+        "pdf": "artifacts/publications/cltav/FIG-CL-TAV-04_algorithm_sequence.pdf",
+        "svg": "artifacts/publications/cltav/FIG-CL-TAV-04_algorithm_sequence.svg"
+      },
+      "status": "CANDIDATE",
+      "title": "Controller selection and retry sequence"
+    },
+    {
+      "asset_sha256": {
+        "pdf": "f3f2d540eb760efce0586f166d9b23e19584f981e60b53c13b0047807e042210",
+        "svg": "0b151e8e9ed300d6333b3f66e8f638e5bd057ab4e5bfa76b19ab42bb3fea88e6"
+      },
+      "figure_id": "FIG-RESS-03",
+      "manuscript_figure": 4,
+      "paths": {
+        "pdf": "artifacts/publications/cltav/FIG-RESS-03_track1_wallclock_netem.pdf",
+        "svg": "artifacts/publications/cltav/FIG-RESS-03_track1_wallclock_netem.svg"
+      },
+      "source_artifacts": [
+        "track1_wallclock_results.json",
+        "track1_netem_crosscheck.json",
+        "ress_extension_results.json"
+      ],
+      "status": "CANDIDATE",
+      "title": "Physical Loopback Wall-Clock, Correct Singleton Isolation, Cluster CIs, and Recovery Calls"
+    },
+    {
+      "asset_sha256": {
+        "pdf": "9b614d4db5b4f58185886aba77087bcab8864a4c8d231ff5f8a8e52adcfba6d8",
+        "svg": "3be3050426d06aba81eb276504d448e6299c78b4ea88e95fb4ea9c8ecfeefa4d"
+      },
+      "figure_id": "FIG-RESS-04",
+      "manuscript_figure": 5,
+      "paths": {
+        "pdf": "artifacts/publications/cltav/FIG-RESS-04_heldout_tail_optimality.pdf",
+        "svg": "artifacts/publications/cltav/FIG-RESS-04_heldout_tail_optimality.svg"
+      },
+      "source_artifacts": [
+        "track2_heldout_results.json",
+        "ress_extension_results.json"
+      ],
+      "status": "CANDIDATE",
+      "title": "16-Fault Held-Out Cost/CVaR95 with Fault-Cluster CIs and 8-Hypothesis Exact Bellman Comparison"
+    },
+    {
+      "asset_sha256": {
+        "pdf": "54039ecd069cb2b4e62dceba3d67e1812ae19d348fdaf636f106d286368a7c33",
+        "svg": "64a146856f94bf380642e43f4edeeec319c2ac66a22b434ba4b23fc77e1a0ff8"
+      },
+      "figure_id": "FIG-RESS-05",
+      "manuscript_figure": 6,
+      "paths": {
+        "pdf": "artifacts/publications/cltav/FIG-RESS-05_pareto_uncertainty_window.pdf",
+        "svg": "artifacts/publications/cltav/FIG-RESS-05_pareto_uncertainty_window.svg"
+      },
+      "source_artifacts": [
+        "ress_extension_results.json"
+      ],
+      "status": "CANDIDATE",
+      "title": "Linear Uncertainty-Margin Sweep Showing Candidate Loss, Correct Singleton Rate, and Mean Cost"
+    },
+    {
+      "asset_sha256": {
+        "pdf": "e0775e1763fa0c3611029bab8c1e8dabfeaacbd7035f8e9c66efb3e59c31cb18",
+        "svg": "f81555e1940c0126af6e6927ace9ed4eba07ceed5f457d4593846ea59d743b96"
+      },
+      "figure_id": "FIG-RESS-06",
+      "manuscript_figure": 7,
+      "paths": {
+        "pdf": "artifacts/publications/cltav/FIG-RESS-06_priors_sensitivity.pdf",
+        "svg": "artifacts/publications/cltav/FIG-RESS-06_priors_sensitivity.svg"
+      },
+      "source_artifacts": [
+        "track2_heldout_results.json",
+        "ress_extension_results.json"
+      ],
+      "status": "CANDIDATE",
+      "title": "Sensitivity to Unmasked 25-Hypothesis Priors, Re-Entry Cost & Noise, Session-Abort Rate, and Initial State"
+    }
+  ],
+  "generator": "scripts/plot_ress_figures.py",
+  "generator_sha256": "f7cf3effb7f61f9201864858a7d7a0cffc9c9ec1276486661e0e8de9978c1323",
+  "matplotlib_version": "3.8.4",
+  "plot_randomness": "none; labels and aggregates use frozen observations",
+  "schema_version": "1.3",
+  "target_venue": "Reliability Engineering & System Safety (RESS)"
+}

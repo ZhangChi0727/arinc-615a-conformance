@@ -1,0 +1,28 @@
+\begin{table*}[htbp]
+\centering
+\caption{Comparison of fourteen representative studies across sequential fault diagnosis, timed/delayed monitoring, aerospace procedures, and risk-aware inspection.}
+\label{tab:related-comparison}
+\renewcommand{\baselinestretch}{1.02}\scriptsize\selectfont\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.14\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Study & Online selection & Timing / \texttt{INC} gate & Session recovery & Lookahead, risk metric, and modeling boundary \\
+\midrule
+Pattipati and Alexandridis \cite{pattipati1990} & Offline tree & None (ideal binary) & Nominal test cost & $\mathrm{AO}^*$ and information gain over static $D$-matrix. \\
+Raghavan et al. \cite{raghavan1999} & Tree search & No interval gate & Precedence \& setup & Extends the binary model to tests with multiple outcomes. \\
+Tu and Pattipati \cite{tu2003} & Online rollout & None or $(P_d,P_f)$ & Setup / switch cost & Proves one-step rollout improvement on deterministic outcomes. \\
+Ruan et al. \cite{ruan2004} & Online rollout & None (ideal binary) & Mode switch $r_{lk}$ & Multimode sequencing without retry or \texttt{UNKNOWN} recovery. \\
+Chanthery et al. \cite{chanthery2019} & Offline $\mathrm{AO}^*$ & Hand-coded delays & Action cost only & A transient fault was misidentified because of prototype limits and sparse SpaceWire observations. \\
+Marques et al. \cite{marques2021} & Static scripts & Not modeled & Not modeled & Loadable-airborne-system requirements; no online optimization. \\
+K{\"o}hl and Hermanns \cite{kohl2023} & Passive only & Latency, drift, order & Not applicable & Sound passive compatible-run diagnosis; no probe selection. \\
+Fr{\"a}nzle et al. \cite{franzle2026} & Fixed harness & Parametric delay, $?$ & Not modeled & Exact three-valued $\{\top,\perp,?\}$ gate; no adaptive test pricing. \\
+Wang et al. \cite{wang2022ress} & Offline tree & None (ideal binary) & Nominal test cost & SVM and $\mathrm{ECA}^*$ compress large static $D$-matrices. \\
+Zhang et al. \cite{zhang2024ress} & Periodic sched. & Env.-varying FP/FN & Downtime \& replace & Flags state-disrupting inspections as an open problem. \\
+Wang et al. \cite{wang2025ress} & Offline DRMP & Static reliability & Multi-cost vector & Static tree reliability product; no online \texttt{INC} retry loop. \\
+Javid \cite{javid2025ress} & Periodic RBI & Bayesian corrosion & Inspection \& outage & Bi-objective safety--budget Pareto planning for plant assets. \\
+Shan et al. \cite{shan2026ress} & Interval plan & RUL uncertainty & Overrun penalty & Uses $\mathrm{CVaR}_{0.95}$ to bound upper-tail maintenance cost. \\
+Wang et al. \cite{wang2026ress} & Joint schedule & Constant FP/FN & Spare \& downtime & Competing-failure maintenance with parameter sensitivity sweeps. \\
+\midrule
+\textbf{CL-TAV-UR (Ours)} & \textbf{Online rollout} & \textbf{Interval gate, \texttt{INC}} & \textbf{\texttt{ERROR} $\to r_{uk}$} & \textbf{Resolved conditional trial pricing, $\mathrm{CVaR}_{0.95}$, and full-denominator retention/isolation audit.} \\
+\bottomrule
+\end{tabularx}
+\end{table*}

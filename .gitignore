@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Submission binaries (generated locally; distributed via Elsevier & Zenodo)
+output/ress/*.pdf
+output/ress/*.zip
+*.zip
+
+# Local reference PDFs (never commit or publish)
+local-references/
+
+# LaTeX build intermediates
+paper/ress/*.aux
+paper/ress/*.bbl
+paper/ress/*.blg
+paper/ress/*.log
+paper/ress/*.out
+paper/ress/*.toc
+paper/ress/*.synctex.gz

@@ -1,0 +1,748 @@
+{
+  "calibration_sha256": "28a862315f12915476100ee4f87c21af6261332f3bda0b453ae91a07b1270d25",
+  "episodes_per_fault_per_profile": 40,
+  "exact_dp_8_subset": {
+    "calibrated_bellman_lb_ms": 281.67,
+    "empirical_metrics": {
+      "B-FIXED-EARLY": {
+        "ci95_ms": [
+          1116.678,
+          1391.998
+        ],
+        "iqr_ms": 1453.16,
+        "isolation_rate": 1.0,
+        "mean_err": 1.69,
+        "mean_inc": 15.44,
+        "mean_ms": 1257.19,
+        "mean_recovers": 1.69,
+        "mean_steps": 21.12,
+        "median_ms": 969.68,
+        "misdiagnosis_count": 0,
+        "n_episodes": 320,
+        "retention_rate": 1.0
+      },
+      "B-OPTIMAL": {
+        "ci95_ms": [
+          276.691,
+          329.694
+        ],
+        "iqr_ms": 109.5,
+        "isolation_rate": 1.0,
+        "mean_err": 0.1,
+        "mean_inc": 0.1,
+        "mean_ms": 302.0,
+        "mean_recovers": 0.1,
+        "mean_steps": 4.2,
+        "median_ms": 241.56,
+        "misdiagnosis_count": 0,
+        "n_episodes": 320,
+        "retention_rate": 1.0
+      },
+      "B-RIG": {
+        "ci95_ms": [
+          929.704,
+          1131.467
+        ],
+        "iqr_ms": 1141.82,
+        "isolation_rate": 1.0,
+        "mean_err": 1.4,
+        "mean_inc": 11.76,
+        "mean_ms": 1036.29,
+        "mean_recovers": 1.4,
+        "mean_steps": 16.66,
+        "median_ms": 820.58,
+        "misdiagnosis_count": 0,
+        "n_episodes": 320,
+        "retention_rate": 1.0
+      },
+      "CL-TAV-MINIMAX": {
+        "ci95_ms": [
+          953.427,
+          1167.716
+        ],
+        "iqr_ms": 961.3,
+        "isolation_rate": 1.0,
+        "mean_err": 1.56,
+        "mean_inc": 9.62,
+        "mean_ms": 1057.27,
+        "mean_recovers": 1.56,
+        "mean_steps": 14.31,
+        "median_ms": 806.13,
+        "misdiagnosis_count": 0,
+        "n_episodes": 320,
+        "retention_rate": 1.0
+      },
+      "CL-TAV-UR": {
+        "ci95_ms": [
+          392.092,
+          472.876
+        ],
+        "iqr_ms": 416.51,
+        "isolation_rate": 1.0,
+        "mean_err": 0.32,
+        "mean_inc": 2.69,
+        "mean_ms": 433.22,
+        "mean_recovers": 0.32,
+        "mean_steps": 6.63,
+        "median_ms": 274.95,
+        "misdiagnosis_count": 0,
+        "n_episodes": 320,
+        "retention_rate": 1.0
+      },
+      "CL-TAV-UR-IG": {
+        "ci95_ms": [
+          386.046,
+          476.697
+        ],
+        "iqr_ms": 404.24,
+        "isolation_rate": 1.0,
+        "mean_err": 0.29,
+        "mean_inc": 2.82,
+        "mean_ms": 434.99,
+        "mean_recovers": 0.29,
+        "mean_steps": 7.11,
+        "median_ms": 286.33,
+        "misdiagnosis_count": 0,
+        "n_episodes": 320,
+        "retention_rate": 1.0
+      }
+    },
+    "hypotheses": [
+      "H00_NORMAL",
+      "H02",
+      "H06",
+      "H11",
+      "H14",
+      "H16",
+      "H21",
+      "H24"
+    ],
+    "profile": "P_HELD_JITTER"
+  },
+  "held_out_faults": [
+    "H02",
+    "H03",
+    "H04",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H11",
+    "H13",
+    "H14",
+    "H16",
+    "H18",
+    "H19",
+    "H21",
+    "H22",
+    "H24"
+  ],
+  "held_out_profiles": [
+    "P_HELD_JITTER",
+    "P_HELD_BURST",
+    "P_HELD_HEAVY"
+  ],
+  "per_profile": {
+    "P_HELD_BURST": {
+      "cltav_ur_gain_pct": {
+        "B-FIXED-EARLY": 32.68,
+        "B-IG": 27.79,
+        "B-RIG": 27.79,
+        "CL-TAV-MINIMAX": 37.75,
+        "CL-TAV-UR-IG": -0.23,
+        "CL-TAV-UR-SWITCH": 0.0
+      },
+      "metrics": {
+        "B-FIXED-EARLY": {
+          "ci95_ms": [
+            893.48,
+            1033.01
+          ],
+          "iqr_ms": 1045.2,
+          "isolation_rate": 1.0,
+          "mean_err": 1.11,
+          "mean_inc": 4.19,
+          "mean_ms": 954.89,
+          "mean_recovers": 1.11,
+          "mean_steps": 10.62,
+          "median_ms": 694.88,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        },
+        "B-IG": {
+          "ci95_ms": [
+            837.93,
+            960.404
+          ],
+          "iqr_ms": 909.59,
+          "isolation_rate": 1.0,
+          "mean_err": 1.02,
+          "mean_inc": 3.61,
+          "mean_ms": 890.19,
+          "mean_recovers": 1.02,
+          "mean_steps": 9.82,
+          "median_ms": 646.37,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        },
+        "B-RANDOM": {
+          "ci95_ms": [
+            1354.117,
+            1504.569
+          ],
+          "iqr_ms": 1381.77,
+          "isolation_rate": 1.0,
+          "mean_err": 1.34,
+          "mean_inc": 2.06,
+          "mean_ms": 1420.55,
+          "mean_recovers": 1.34,
+          "mean_steps": 10.87,
+          "median_ms": 1183.92,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        },
+        "B-RIG": {
+          "ci95_ms": [
+            837.93,
+            960.404
+          ],
+          "iqr_ms": 909.59,
+          "isolation_rate": 1.0,
+          "mean_err": 1.02,
+          "mean_inc": 3.61,
+          "mean_ms": 890.19,
+          "mean_recovers": 1.02,
+          "mean_steps": 9.82,
+          "median_ms": 646.37,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        },
+        "CL-TAV-MINIMAX": {
+          "ci95_ms": [
+            970.967,
+            1100.276
+          ],
+          "iqr_ms": 911.2,
+          "isolation_rate": 1.0,
+          "mean_err": 1.29,
+          "mean_inc": 2.89,
+          "mean_ms": 1032.65,
+          "mean_recovers": 1.29,
+          "mean_steps": 9.18,
+          "median_ms": 817.43,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        },
+        "CL-TAV-UR": {
+          "ci95_ms": [
+            604.788,
+            685.31
+          ],
+          "iqr_ms": 576.01,
+          "isolation_rate": 1.0,
+          "mean_err": 0.43,
+          "mean_inc": 1.93,
+          "mean_ms": 642.84,
+          "mean_recovers": 0.43,
+          "mean_steps": 7.8,
+          "median_ms": 500.97,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        },
+        "CL-TAV-UR-IG": {
+          "ci95_ms": [
+            604.382,
+            680.218
+          ],
+          "iqr_ms": 577.01,
+          "isolation_rate": 1.0,
+          "mean_err": 0.44,
+          "mean_inc": 2.74,
+          "mean_ms": 641.34,
+          "mean_recovers": 0.44,
+          "mean_steps": 8.5,
+          "median_ms": 524.18,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        },
+        "CL-TAV-UR-SWITCH": {
+          "ci95_ms": [
+            604.788,
+            685.31
+          ],
+          "iqr_ms": 576.01,
+          "isolation_rate": 1.0,
+          "mean_err": 0.43,
+          "mean_inc": 1.93,
+          "mean_ms": 642.84,
+          "mean_recovers": 0.43,
+          "mean_steps": 7.8,
+          "median_ms": 500.97,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        }
+      },
+      "vargha_delaney_a12": {
+        "B-FIXED-EARLY": 0.5933,
+        "B-IG": 0.5871,
+        "B-RIG": 0.5871,
+        "CL-TAV-MINIMAX": 0.6586,
+        "CL-TAV-UR-IG": 0.5054,
+        "CL-TAV-UR-SWITCH": 0.5
+      },
+      "wilcoxon_holm_p": {
+        "B-FIXED-EARLY": 1.407e-16,
+        "B-IG": 8.467e-21,
+        "B-RIG": 8.467e-21,
+        "CL-TAV-MINIMAX": 2.08e-26,
+        "CL-TAV-UR-IG": 0.001344,
+        "CL-TAV-UR-SWITCH": 1.0
+      }
+    },
+    "P_HELD_HEAVY": {
+      "cltav_ur_gain_pct": {
+        "B-FIXED-EARLY": 44.09,
+        "B-IG": 40.02,
+        "B-RIG": 40.02,
+        "CL-TAV-MINIMAX": 48.62,
+        "CL-TAV-UR-IG": 11.38,
+        "CL-TAV-UR-SWITCH": 0.0
+      },
+      "metrics": {
+        "B-FIXED-EARLY": {
+          "ci95_ms": [
+            936.001,
+            1080.097
+          ],
+          "iqr_ms": 1025.48,
+          "isolation_rate": 0.9375,
+          "mean_err": 1.1,
+          "mean_inc": 7.55,
+          "mean_ms": 1006.43,
+          "mean_recovers": 1.1,
+          "mean_steps": 13.9,
+          "median_ms": 708.46,
+          "misdiagnosis_count": 40,
+          "n_episodes": 640,
+          "retention_rate": 0.9375
+        },
+        "B-IG": {
+          "ci95_ms": [
+            875.973,
+            999.546
+          ],
+          "iqr_ms": 929.9,
+          "isolation_rate": 0.95,
+          "mean_err": 1.04,
+          "mean_inc": 6.37,
+          "mean_ms": 938.12,
+          "mean_recovers": 1.04,
+          "mean_steps": 12.56,
+          "median_ms": 722.89,
+          "misdiagnosis_count": 32,
+          "n_episodes": 640,
+          "retention_rate": 0.95
+        },
+        "B-RANDOM": {
+          "ci95_ms": [
+            1247.312,
+            1413.725
+          ],
+          "iqr_ms": 1261.52,
+          "isolation_rate": 0.9625,
+          "mean_err": 1.23,
+          "mean_inc": 3.95,
+          "mean_ms": 1329.69,
+          "mean_recovers": 1.23,
+          "mean_steps": 12.87,
+          "median_ms": 1002.3,
+          "misdiagnosis_count": 24,
+          "n_episodes": 640,
+          "retention_rate": 0.9625
+        },
+        "B-RIG": {
+          "ci95_ms": [
+            875.973,
+            999.546
+          ],
+          "iqr_ms": 929.9,
+          "isolation_rate": 0.95,
+          "mean_err": 1.04,
+          "mean_inc": 6.37,
+          "mean_ms": 938.12,
+          "mean_recovers": 1.04,
+          "mean_steps": 12.56,
+          "median_ms": 722.89,
+          "misdiagnosis_count": 32,
+          "n_episodes": 640,
+          "retention_rate": 0.95
+        },
+        "CL-TAV-MINIMAX": {
+          "ci95_ms": [
+            1028.192,
+            1162.006
+          ],
+          "iqr_ms": 916.69,
+          "isolation_rate": 0.951562,
+          "mean_err": 1.41,
+          "mean_inc": 5.47,
+          "mean_ms": 1095.18,
+          "mean_recovers": 1.41,
+          "mean_steps": 11.87,
+          "median_ms": 832.2,
+          "misdiagnosis_count": 31,
+          "n_episodes": 640,
+          "retention_rate": 0.951562
+        },
+        "CL-TAV-UR": {
+          "ci95_ms": [
+            531.956,
+            594.685
+          ],
+          "iqr_ms": 430.06,
+          "isolation_rate": 0.975,
+          "mean_err": 0.25,
+          "mean_inc": 3.1,
+          "mean_ms": 562.68,
+          "mean_recovers": 0.25,
+          "mean_steps": 8.74,
+          "median_ms": 458.46,
+          "misdiagnosis_count": 16,
+          "n_episodes": 640,
+          "retention_rate": 0.975
+        },
+        "CL-TAV-UR-IG": {
+          "ci95_ms": [
+            597.866,
+            678.305
+          ],
+          "iqr_ms": 505.89,
+          "isolation_rate": 0.96875,
+          "mean_err": 0.34,
+          "mean_inc": 4.5,
+          "mean_ms": 634.91,
+          "mean_recovers": 0.34,
+          "mean_steps": 10.11,
+          "median_ms": 505.9,
+          "misdiagnosis_count": 20,
+          "n_episodes": 640,
+          "retention_rate": 0.96875
+        },
+        "CL-TAV-UR-SWITCH": {
+          "ci95_ms": [
+            531.956,
+            594.685
+          ],
+          "iqr_ms": 430.06,
+          "isolation_rate": 0.975,
+          "mean_err": 0.25,
+          "mean_inc": 3.1,
+          "mean_ms": 562.68,
+          "mean_recovers": 0.25,
+          "mean_steps": 8.74,
+          "median_ms": 458.46,
+          "misdiagnosis_count": 16,
+          "n_episodes": 640,
+          "retention_rate": 0.975
+        }
+      },
+      "vargha_delaney_a12": {
+        "B-FIXED-EARLY": 0.632,
+        "B-IG": 0.6403,
+        "B-RIG": 0.6403,
+        "CL-TAV-MINIMAX": 0.7148,
+        "CL-TAV-UR-IG": 0.5337,
+        "CL-TAV-UR-SWITCH": 0.5
+      },
+      "wilcoxon_holm_p": {
+        "B-FIXED-EARLY": 1.141e-41,
+        "B-IG": 5.391e-49,
+        "B-RIG": 5.391e-49,
+        "CL-TAV-MINIMAX": 1.448e-44,
+        "CL-TAV-UR-IG": 0.05777,
+        "CL-TAV-UR-SWITCH": 1.0
+      }
+    },
+    "P_HELD_JITTER": {
+      "cltav_ur_gain_pct": {
+        "B-FIXED-EARLY": 48.17,
+        "B-IG": 43.6,
+        "B-RIG": 43.6,
+        "CL-TAV-MINIMAX": 50.76,
+        "CL-TAV-UR-IG": 16.17,
+        "CL-TAV-UR-SWITCH": 0.0
+      },
+      "metrics": {
+        "B-FIXED-EARLY": {
+          "ci95_ms": [
+            957.034,
+            1114.398
+          ],
+          "iqr_ms": 1176.35,
+          "isolation_rate": 1.0,
+          "mean_err": 1.27,
+          "mean_inc": 11.07,
+          "mean_ms": 1037.3,
+          "mean_recovers": 1.27,
+          "mean_steps": 17.65,
+          "median_ms": 725.75,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        },
+        "B-IG": {
+          "ci95_ms": [
+            889.167,
+            1014.195
+          ],
+          "iqr_ms": 965.96,
+          "isolation_rate": 1.0,
+          "mean_err": 1.2,
+          "mean_inc": 8.98,
+          "mean_ms": 953.11,
+          "mean_recovers": 1.2,
+          "mean_steps": 15.37,
+          "median_ms": 728.73,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        },
+        "B-RANDOM": {
+          "ci95_ms": [
+            1111.109,
+            1247.788
+          ],
+          "iqr_ms": 1058.26,
+          "isolation_rate": 1.0,
+          "mean_err": 1.17,
+          "mean_inc": 5.62,
+          "mean_ms": 1179.58,
+          "mean_recovers": 1.17,
+          "mean_steps": 14.61,
+          "median_ms": 960.6,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        },
+        "B-RIG": {
+          "ci95_ms": [
+            889.167,
+            1014.195
+          ],
+          "iqr_ms": 965.96,
+          "isolation_rate": 1.0,
+          "mean_err": 1.2,
+          "mean_inc": 8.98,
+          "mean_ms": 953.11,
+          "mean_recovers": 1.2,
+          "mean_steps": 15.37,
+          "median_ms": 728.73,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        },
+        "CL-TAV-MINIMAX": {
+          "ci95_ms": [
+            1023.73,
+            1167.816
+          ],
+          "iqr_ms": 1116.24,
+          "isolation_rate": 1.0,
+          "mean_err": 1.58,
+          "mean_inc": 8.02,
+          "mean_ms": 1091.68,
+          "mean_recovers": 1.58,
+          "mean_steps": 14.59,
+          "median_ms": 811.07,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        },
+        "CL-TAV-UR": {
+          "ci95_ms": [
+            507.523,
+            567.82
+          ],
+          "iqr_ms": 452.9,
+          "isolation_rate": 1.0,
+          "mean_err": 0.27,
+          "mean_inc": 4.61,
+          "mean_ms": 537.59,
+          "mean_recovers": 0.27,
+          "mean_steps": 10.32,
+          "median_ms": 423.19,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        },
+        "CL-TAV-UR-IG": {
+          "ci95_ms": [
+            604.659,
+            678.917
+          ],
+          "iqr_ms": 592.76,
+          "isolation_rate": 1.0,
+          "mean_err": 0.43,
+          "mean_inc": 6.7,
+          "mean_ms": 641.28,
+          "mean_recovers": 0.43,
+          "mean_steps": 12.44,
+          "median_ms": 506.86,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        },
+        "CL-TAV-UR-SWITCH": {
+          "ci95_ms": [
+            507.523,
+            567.82
+          ],
+          "iqr_ms": 452.9,
+          "isolation_rate": 1.0,
+          "mean_err": 0.27,
+          "mean_inc": 4.61,
+          "mean_ms": 537.59,
+          "mean_recovers": 0.27,
+          "mean_steps": 10.32,
+          "median_ms": 423.19,
+          "misdiagnosis_count": 0,
+          "n_episodes": 640,
+          "retention_rate": 1.0
+        }
+      },
+      "vargha_delaney_a12": {
+        "B-FIXED-EARLY": 0.6499,
+        "B-IG": 0.6468,
+        "B-RIG": 0.6468,
+        "CL-TAV-MINIMAX": 0.7006,
+        "CL-TAV-UR-IG": 0.5487,
+        "CL-TAV-UR-SWITCH": 0.5
+      },
+      "wilcoxon_holm_p": {
+        "B-FIXED-EARLY": 2.245e-47,
+        "B-IG": 3.303e-59,
+        "B-RIG": 3.303e-59,
+        "CL-TAV-MINIMAX": 1.739e-37,
+        "CL-TAV-UR-IG": 8.385e-12,
+        "CL-TAV-UR-SWITCH": 1.0
+      }
+    }
+  },
+  "pooled_held_out": {
+    "cltav_ur_gain_pct": {
+      "B-FIXED-EARLY": 41.87,
+      "B-IG": 37.33,
+      "B-RIG": 37.33,
+      "CL-TAV-MINIMAX": 45.86,
+      "CL-TAV-UR-IG": 9.1,
+      "CL-TAV-UR-SWITCH": 0.0
+    },
+    "summary": {
+      "B-FIXED-EARLY": {
+        "ci95_ms": [
+          959.154,
+          1043.639
+        ],
+        "iqr_ms": 1071.97,
+        "mean_ms": 999.54,
+        "median_ms": 708.5,
+        "n_episodes": 1920
+      },
+      "B-IG": {
+        "ci95_ms": [
+          891.972,
+          965.464
+        ],
+        "iqr_ms": 938.14,
+        "mean_ms": 927.14,
+        "median_ms": 704.95,
+        "n_episodes": 1920
+      },
+      "B-RANDOM": {
+        "ci95_ms": [
+          1268.986,
+          1352.858
+        ],
+        "iqr_ms": 1225.39,
+        "mean_ms": 1309.94,
+        "median_ms": 1062.06,
+        "n_episodes": 1920
+      },
+      "B-RIG": {
+        "ci95_ms": [
+          891.972,
+          965.464
+        ],
+        "iqr_ms": 938.14,
+        "mean_ms": 927.14,
+        "median_ms": 704.95,
+        "n_episodes": 1920
+      },
+      "CL-TAV-MINIMAX": {
+        "ci95_ms": [
+          1033.735,
+          1109.42
+        ],
+        "iqr_ms": 985.61,
+        "mean_ms": 1073.17,
+        "median_ms": 823.31,
+        "n_episodes": 1920
+      },
+      "CL-TAV-UR": {
+        "ci95_ms": [
+          560.287,
+          601.039
+        ],
+        "iqr_ms": 491.24,
+        "mean_ms": 581.04,
+        "median_ms": 455.38,
+        "n_episodes": 1920
+      },
+      "CL-TAV-UR-IG": {
+        "ci95_ms": [
+          616.495,
+          664.5
+        ],
+        "iqr_ms": 558.5,
+        "mean_ms": 639.18,
+        "median_ms": 517.33,
+        "n_episodes": 1920
+      },
+      "CL-TAV-UR-SWITCH": {
+        "ci95_ms": [
+          560.287,
+          601.039
+        ],
+        "iqr_ms": 491.24,
+        "mean_ms": 581.04,
+        "median_ms": 455.38,
+        "n_episodes": 1920
+      }
+    },
+    "vargha_delaney_a12": {
+      "B-FIXED-EARLY": 0.6254,
+      "B-IG": 0.6245,
+      "B-RIG": 0.6245,
+      "CL-TAV-MINIMAX": 0.6912,
+      "CL-TAV-UR-IG": 0.5292,
+      "CL-TAV-UR-SWITCH": 0.5
+    },
+    "wilcoxon_holm_p": {
+      "B-FIXED-EARLY": 8.095e-101,
+      "B-IG": 8.221e-124,
+      "B-RIG": 8.221e-124,
+      "CL-TAV-MINIMAX": 3.949e-105,
+      "CL-TAV-UR-IG": 0.000881,
+      "CL-TAV-UR-SWITCH": 1.0
+    }
+  },
+  "sha256_body": "f61b735b744644d44ca83dcc926df5c2fe3f5b56308672b0107d9e90588e6e40"
+}
